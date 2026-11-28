@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-11-28",
+    "date": "November 28, 2026",
+    "title": "AI Pulse",
+    "subtitle": "OpenAI and Cisco patch Linux without downtime, DeepSeek's harness keeps spawning forks, and nobody wrote up a real build today",
+    "intro": "Today's shipping news skews infrastructure and science: a joint OpenAI/Cisco security runtime, GPT-6 doing protein design as a side effect of reasoning, and Google stitching your own data into Search. On GitHub, DeepSeek's agent harness keeps anchoring an entire ecosystem of forks and ports, while a one-binary search tool and a Rust CAD kernel point at where agent tooling is headed next. Nothing in today's build write-ups cleared the bar for a real step-by-step workflow, so that section's empty -- check back tomorrow.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Security infra, a surprise bio capability, and search that knows your inbox.",
+        "items": [
+          {
+            "title": "OpenAI and Cisco introduce Shirudo",
+            "url": "https://openai.com/index/introducing-shirudo",
+            "source": "OpenAI",
+            "body": "Shirudo is a new open-source runtime for Linux, built with Cisco, that shields running systems while you roll out patches -- instead of taking a box offline or racing an exploit to patch day, Shirudo covers the vulnerable window while the fix lands. It's open source and available now, aimed at teams running production Linux fleets who can't afford patch-day downtime. It's also a notable move for an AI lab: co-shipping core security infrastructure rather than a model or an agent product."
+          },
+          {
+            "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+            "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+            "source": "OpenAI",
+            "body": "OpenAI found that GPT-6 models can design protein structures and sequences on their own, using reasoning and code rather than a dedicated biology model. Lab tests confirmed binding activity across five separate targets -- real wet-lab validation, not just plausible-looking output. Nobody trained GPT-6 specifically for this; the capability showed up as a byproduct of general reasoning. If you work in computational biology, this is a sign frontier LLMs are already useful collaborators with zero fine-tuning."
+          },
+          {
+            "title": "A more tailored Google Search that's uniquely yours",
+            "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+            "source": "Google AI",
+            "body": "Google Search can now pull from your own Gmail, Drive, Wallet, Photos, and Calendar to personalize results -- a new \"Personal Intelligence\" layer sitting on the search bar, rolling out starting today. Search your flight and it can reference your actual itinerary; search a product and it can check Wallet for the receipt. It's opt-in and it's live, not a research preview -- the first mainstream search product to stitch this much personal context into results by default."
+          },
+          {
+            "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+            "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+            "source": "DeepMind",
+            "body": "DeepMind shipped Mass Spec Skills, a skill pack for Google Antigravity that takes a raw tandem mass spectrum and identifies the molecule behind it -- work that used to mean manual spectral-library lookup. It's a concrete instance of the \"agent skills\" pattern moving into wet-lab science: bundled domain reasoning and tool calls an agent runs instead of a scientist doing the matching by hand. If your work touches mass spec, it's worth testing against your own spectra today."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "DeepSeek's harness ecosystem keeps compounding, and two repos push agents into search infra and CAD.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "288.4k",
+            "lang": "TypeScript",
+            "body": "DeepSeek's agent harness just crossed 288k stars, and the real story is what's growing around it, not the number itself. Its whole pitch is \"everything is a plugin\" -- the core ships thin, and every integration bolts on as a plugin instead of a fork. You can already see the effect in the ecosystem below it: a mobile client that runs the harness locally and remote-controls your desktop, and a separate desktop build, both living as plugins rather than forks of the core. If you're building agent tooling, this is turning into the substrate everyone else builds on top of."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "22.5k",
+            "lang": "Rust",
+            "body": "One Rust binary gives you an Elasticsearch-compatible search API that does BM25, vector, and hybrid search over code, docs, logs, and JSONL/CSV/PDF files -- no cluster, no JVM. It's built as an MCP server, so an agent can call it directly for code search without grep, or use it as persistent memory across sessions instead of re-reading a repo from scratch every run. Its \"Corpus Hub\" ships hundreds of pre-built reference corpora you can mount for RAG without indexing anything yourself -- useful if you're tired of standing up Elasticsearch or a vector DB just to give an agent decent recall."
+          },
+          {
+            "title": "tangency-labs/solidcraft",
+            "url": "https://github.com/tangency-labs/solidcraft",
+            "source": "github.com",
+            "stars": "18.9k",
+            "lang": "Rust",
+            "body": "SolidCraft is a parametric CAD app, boundary representation and all, written in pure Rust -- and it exposes its modeling operations over MCP, so an agent can drive the CAD kernel directly instead of generating code that generates a model. That's the actual shift: CAD as something an agent operates, not just something it writes scripts for. It runs as desktop, web, or headless automation off the same core. Early, but it's the clearest sign yet that agent-driven mechanical design is becoming a real workflow instead of a demo."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "42.8k",
+            "lang": "Go",
+            "body": "Magpie pools every AI subscription you already pay for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code -- behind one interface, and switches to the next plan automatically when one runs out of quota. Point Claude Code, Codex, or Claude Desktop at Magpie instead of a single provider and it round-robins across your plans so you stop hitting rate limits mid-task. It's a self-hosted Go binary -- no new subscription required, just smarter use of the ones you've already got."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's build posts documented a real end-to-end workflow, so this section's empty.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan -- see you tomorrow."
+  },
+  {
     "id": "2026-11-27",
     "date": "November 27, 2026",
     "title": "AI Pulse",
