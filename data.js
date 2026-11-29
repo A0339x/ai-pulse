@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-11-29",
+    "date": "November 29, 2026",
+    "title": "AI Pulse",
+    "subtitle": "OpenAI designs proteins, Google personalizes Search, and agents get a CAD app of their own",
+    "intro": "Today's mix: OpenAI and Cisco open a runtime security layer, GPT-6 turns out to moonlight as a protein designer, and Google bolts your own data onto Search. On GitHub, the real action is in agent infrastructure -- search, plan-pooling, and a CAD app that lets agents build physical parts, not just code. Nothing in the build-diary pile today had enough detail to earn a spot.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Four real changes today, spanning security infra, search, biology, and agent tooling.",
+        "items": [
+          {
+            "title": "OpenAI and Cisco introduce Shirudo",
+            "url": "https://openai.com/index/introducing-shirudo",
+            "source": "OpenAI",
+            "body": "Shirudo is a new open-source runtime for Linux, built jointly with Cisco. It sits under running workloads and shields them while a patch rolls out, so you don't have to choose between taking a service down now or leaving it exposed until the fix lands. That's new: most virtual-patching tools work at the network layer; this one works at the runtime layer, directly on the host. It's open source today, which means ops teams can audit and deploy it immediately instead of waiting on a vendor integration. Aimed at anyone running Linux fleets who's tired of the patch-now-or-patch-safe tradeoff."
+          },
+          {
+            "title": "A more tailored Google Search that's uniquely yours",
+            "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+            "source": "Google AI",
+            "body": "Google Search now has a 'Personal Intelligence' mode that pulls context from Gmail, Drive, Photos, Calendar, and Wallet to answer queries with your own data folded in. Ask Search something like 'when's my flight' or 'what did I pay for that chair' and it reasons over your actual accounts instead of sending you to check each app separately. It's opt-in and sits alongside regular web search rather than replacing it. The shift: Search stops being purely a web index and starts acting like an agent with read access to your personal footprint."
+          },
+          {
+            "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+            "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+            "source": "OpenAI",
+            "body": "GPT-6 can design protein structures and sequences using plain reasoning and code execution, with no specialized fine-tuning for biology. OpenAI ran wet-lab tests and found evidence of binding across five separate targets, meaning the model's designs aren't just plausible-looking, they actually work in a dish. This matters because protein design has mostly required dedicated structural models; a general-purpose reasoning model doing it as a side effect of its code-and-logic ability is a different category of capability. If you're building anything in computational biology, GPT-6 is now a viable design partner, not just a literature-search tool."
+          },
+          {
+            "title": "openclaw 2026.11.12",
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.11.12",
+            "source": "openclaw/openclaw",
+            "body": "This release fixes two annoying agent-session bugs: send a second message while an agent is still working on the first, and both now get correct answers instead of the first reply getting swallowed; and reused Codex workers no longer let a stale notification from an old turn stomp on a newer one. Both were real reliability gaps for anyone running long agent sessions with overlapping messages. The release also adds encrypted messaging over Matrix, so you can talk to your agents through an end-to-end encrypted channel instead of a plaintext one. Worth the upgrade if you run openclaw for anything multi-turn."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "This week's stars are all agent infrastructure -- search, resource pooling, and letting agents build physical things.",
+        "items": [
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "22.7k",
+            "lang": "Rust",
+            "body": "xerj is a single Rust binary that gives agents real search instead of grep. It indexes code, docs, logs, JSONL/CSV, and PDFs, then serves BM25, vector, and hybrid search over an Elasticsearch-compatible API. The novel part is 'Corpus Hub': hundreds of pre-built reference corpora you can mount for agent memory and RAG without building your own ingestion pipeline. For anyone running agents against large, messy codebases or log archives, this replaces a pile of ad hoc grep calls and brittle embedding scripts with one binary and one API surface."
+          },
+          {
+            "title": "DietrichGebert/ponytail",
+            "url": "https://github.com/DietrichGebert/ponytail",
+            "source": "github.com",
+            "stars": "201.3k",
+            "lang": "JavaScript",
+            "body": "ponytail is an agent skill that makes your coding agent behave like the laziest senior engineer on the team: before writing new code, it checks whether an existing function, library, or one-line fix already does the job, and pushes back on abstractions nobody asked for. It plugs into Claude Code, Cursor, and similar setups as a skill/rules file rather than a separate tool. The idea is simple but the effect is real -- most agent-written code is longer than it needs to be, and this changes the agent's default instinct from 'build' to 'reuse or skip.'"
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "43.2k",
+            "lang": "Go",
+            "body": "magpie pools every coding-plan subscription you're paying for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code -- and routes your agent's requests across all of them. When one plan hits its usage cap, magpie fails over to the next without you touching a config file. It works inside Claude Code, Codex, and Claude Desktop, sitting as a proxy layer underneath whichever client you're already using. For anyone running agents heavily enough to hit plan limits mid-task, this turns five separate subscriptions into one pool instead of five walls you hit one at a time."
+          },
+          {
+            "title": "tangency-labs/solidcraft",
+            "url": "https://github.com/tangency-labs/solidcraft",
+            "source": "github.com",
+            "stars": "19.1k",
+            "lang": "Rust",
+            "body": "solidcraft is a parametric 3D CAD application built entirely in Rust, with a BRep modeling kernel and an egui interface, that runs on desktop, in the browser, and -- the interesting part -- through MCP. That last bit means an agent can drive real CAD modeling: create geometry, apply constraints, export parts, all through tool calls instead of a GUI. It's one of the first serious attempts at giving agents an actual engineering CAD surface rather than a toy wrapper. Useful if you want an agent to go from a text description to a real parametric part file."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's pile actually walks through a workflow end to end, so we're sitting this one out.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan -- back tomorrow."
+  },
+  {
     "id": "2026-11-28",
     "date": "November 28, 2026",
     "title": "AI Pulse",
