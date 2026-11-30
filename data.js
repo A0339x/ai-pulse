@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-11-30",
+    "date": "November 30, 2026",
+    "title": "AI Pulse",
+    "subtitle": "GPT-6 designs proteins, DeepMind hands agents a chemistry skill, and the build section comes up empty",
+    "intro": "Today's real news is capability, not new models -- GPT-6 showing it can design proteins on its own, and DeepMind handing Antigravity agents a mass-spec skill. On GitHub, the agent-harness wars keep escalating, with DeepSeek's plugin-everything approach pulling ahead of the pack. Nothing in today's build queue cleared the bar for a documented workflow, so that section's empty -- better than padding it out.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Four real ships today: a model capability reveal, a privacy control, a new agent skill, and a coding-agent point release.",
+        "items": [
+          {
+            "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+            "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+            "source": "OpenAI",
+            "body": "GPT-6 can now design protein structures and sequences directly through reasoning and code, with no specialized bio-model bolted on. OpenAI ran lab tests across five target proteins and found evidence of actual binding, not just plausible-looking sequences on paper. That's the new part: prior protein-design tools were purpose-built structure models in the AlphaFold mold, while this is a general-purpose LLM doing the job via chain-of-thought and code execution. If you're building bio-tooling, you can now prompt a frontier LLM for candidate sequences instead of maintaining a separate specialized pipeline."
+          },
+          {
+            "title": "We're rolling out a new model training control for Search Services History",
+            "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+            "source": "Google",
+            "body": "Google shipped a dedicated toggle that lets you opt your Search, Maps, and Shopping history out of AI model training while keeping the history itself intact for personalization. Before this, that was an all-or-nothing tradeoff tied to deleting your activity entirely. Now the convenience of saved history and the training-data decision are separate switches. It's a small feature, but it's the first granular lever Google has given users over how their search behavior specifically feeds its models, rather than a blanket activity-history control."
+          },
+          {
+            "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+            "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+            "source": "DeepMind",
+            "body": "DeepMind shipped a new Antigravity skill pack that reads tandem mass spectra and proposes molecule identities directly, turning a task that normally needs a trained chemist and dedicated software into something you point an agent at. It installs as a skill in Google's Antigravity framework, so if you're already running Antigravity for other science workflows, this just drops in as another capability. For labs doing untargeted metabolomics or compound ID work, it's a usable tool today, not a research demo."
+          },
+          {
+            "title": "All-Hands-AI/OpenHands v1.47.0",
+            "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.47.0",
+            "source": "OpenHands (GitHub release)",
+            "body": "OpenHands 1.47.0 adds a swipe-right gesture to open the mobile chat drawer and fixes a bug where one corrupted conversation could break your entire history view. It also changed the usage panel to show cost per action instead of a lump sum, so you can see which specific steps in an agent run are burning your budget. None of this is huge on its own, but the cost-attribution fix matters if you're running OpenHands at real scale and have been guessing which tool calls are the expensive ones."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Four repos worth clocking this week, spanning agent harnesses, subscription pooling, and search infra for agents.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "289.2k",
+            "lang": "TypeScript",
+            "body": "DeepSeek's own agent harness treats everything -- tools, memory, UI, model routing -- as a swappable plugin, a different bet than the monolithic agent frameworks most labs ship. The plugin ecosystem around it is already sprawling just days in: model packs, desktop clients, even a mobile app for remote-controlling your machine. If you've been frustrated by how locked-down other agent harnesses are about what you can swap out, the plugin architecture is worth studying on its own, independent of whether you actually run DeepSeek's models."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "43.7k",
+            "lang": "Go",
+            "body": "Magpie pools every coding-agent subscription you already pay for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code -- into one rotation, so when one plan hits its limit, your agent fails over to the next automatically instead of stalling. It works with Claude Code, Codex, and Claude Desktop without changing how you call them. If you're juggling multiple paid agent plans just to dodge rate limits mid-task, this turns them into one pooled resource instead of manual tab-switching when you get cut off."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "23.0k",
+            "lang": "Rust",
+            "body": "A single Rust binary indexes code, docs, logs, and PDFs for BM25, vector, and hybrid search, then exposes it over MCP so any agent can query it directly -- no Elasticsearch cluster required. It's built explicitly for agent memory and RAG, not human search, and ships an Elasticsearch-compatible API if you want to point existing tooling at it. The bundled Corpus Hub includes hundreds of prebuilt reference corpora, so agents get retrieval over common docs without you standing up an index first."
+          },
+          {
+            "title": "DietrichGebert/ponytail",
+            "url": "https://github.com/DietrichGebert/ponytail",
+            "source": "github.com",
+            "stars": "202.3k",
+            "lang": "JavaScript",
+            "body": "Ponytail is a skill pack whose whole premise is pushing your coding agent toward the smallest possible diff -- \"the best code is the code you never wrote.\" It's not a framework, just agent-skills and cursor-rules you drop in to bias Claude Code or Cursor against over-engineering: fewer abstractions, fewer new files, fewer dependencies added. Given how reliably agent output skews toward adding code rather than removing it, a ruleset this popular says something real about what's actually annoying builders right now."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's batch documented a real end-to-end build, so we're leaving this one empty rather than stretch the bar.",
+        "items": []
+      }
+    ],
+    "closing": "Back tomorrow with more signal and less filler."
+  },
+  {
     "id": "2026-11-29",
     "date": "November 29, 2026",
     "title": "AI Pulse",
