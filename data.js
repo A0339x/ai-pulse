@@ -3,6 +3,104 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-02",
+    "date": "December 2, 2026",
+    "title": "AI Pulse",
+    "subtitle": "A cell model, an open research agent, and dsh plugins eating GitHub.",
+    "intro": "Shipping is thin on buzzwords today: DeepMind, AllenAI, IBM, and Google all pushed out something with an actual new capability behind it instead of a press release. On GitHub, DeepSeek's plugin-everything harness keeps anchoring an entire ecosystem, while smaller repos push agents into real search infra and even CAD. Two engineers also published their workflows end to end today, worth stealing for your own stack.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Four real capability drops today, no partnership press releases.",
+        "items": [
+          {
+            "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+            "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+            "source": "DeepMind",
+            "body": "DeepMind released CellGemma, a model that predicts how individual cells respond to drugs, genetic edits, and other perturbations before anyone runs the wet-lab experiment. Feed it a cell's baseline state plus a proposed intervention, and it outputs a predicted response profile, letting researchers screen thousands of hypotheses computationally and only test the most promising ones in the lab. It's built on the Gemma line but tuned specifically for biological sequence and expression data. The pitch: cut the loop between hypothesis and experiment from months to minutes, which matters most in cancer research where candidate therapies vastly outnumber lab capacity."
+          },
+          {
+            "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+            "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+            "source": "Hugging Face",
+            "body": "AllenAI open-sourced DR Tulu 2, a deep research agent trained with reinforcement learning inside simulated web environments rather than on static demonstrations -- it learned to search, read, and synthesize by practicing the task in a sandboxed browser-like setting, not by imitating transcripts. The weights are open, so you can run it yourself instead of renting a closed deep-research product. It targets the same job as OpenAI's and Google's deep research modes -- multi-step web research ending in a cited writeup -- but you get to inspect, fine-tune, and self-host the whole thing."
+          },
+          {
+            "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+            "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+            "source": "Hugging Face",
+            "body": "IBM shipped Granite Docling V2, a compact vision-language model that converts scans, PDFs, and photographed documents straight into structured text and layout data in one pass. Older document pipelines chained together separate OCR, layout-detection, and extraction models; this one model handles the whole conversion end to end and is small enough to run on a single GPU, or CPU for batch jobs. If you're building document ingestion for RAG, it's a drop-in replacement for a multi-model stack -- just check accuracy on your own document types before trusting it blind."
+          },
+          {
+            "title": "We're rolling out a new model training control for Search Services History.",
+            "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+            "source": "Google AI",
+            "body": "Google added a setting that lets you opt your Search, Maps, and Shopping history out of AI model training while still keeping that history active for personalization -- previously those were bundled, so turning off training meant losing your history too. It's a narrow change, but it's the first time Google has split 'use my data to personalize results' from 'use my data to train models' into two independent switches. Worth flipping today if you've been avoiding History features specifically because of the training implications."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "The dsh plugin ecosystem keeps eating GitHub, and two repos push agents into search infra and CAD.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "289.9k",
+            "lang": "TypeScript",
+            "body": "DeepSeek's agent harness just crossed 289k stars on the strength of one idea: everything -- model backends, chat platform integrations, tools -- ships as a swappable plugin rather than being baked into core. That architecture is why an entire side-ecosystem sprang up around it this week: free-model plugins, a desktop client, even a mobile port that lets you run the harness on your phone and remote-control your computer from it. If you want a coding agent you can rewire piece by piece instead of forking, this is the one builders are actively extending right now."
+          },
+          {
+            "title": "DietrichGebert/ponytail",
+            "url": "https://github.com/DietrichGebert/ponytail",
+            "source": "github.com",
+            "stars": "203.2k",
+            "lang": "JavaScript",
+            "body": "Ponytail is a Claude Code / Cursor skill that bakes 'write the least code possible' into your agent's behavior instead of leaving restraint to the system prompt. It pushes the agent to question whether a feature needs new code at all, favor deletion over addition, and avoid reaching for abstractions before they're needed -- codifying the kind of judgment a senior engineer applies instinctively. At 203k stars it's become the default counterweight to agents that love to over-engineer. Worth installing if your agent keeps shipping more code than the ticket asked for."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "23.3k",
+            "lang": "Rust",
+            "body": "Xerj is a single Rust binary that indexes code, docs, logs, JSONL/CSV, and PDFs, then exposes BM25, vector, and hybrid search over all of it through an MCP server -- so any agent can search your actual corpus instead of grepping or stuffing everything into context. It speaks an Elasticsearch-compatible API and ships 'Corpus Hub,' a library of prebuilt reference corpora you can mount directly. If you're building RAG or agent memory and tired of standing up a vector DB plus a search layer plus glue code, this collapses it into one binary."
+          },
+          {
+            "title": "tangency-labs/solidcraft",
+            "url": "https://github.com/tangency-labs/solidcraft",
+            "source": "github.com",
+            "stars": "19.5k",
+            "lang": "Rust",
+            "body": "Solidcraft is an open-source parametric CAD application built in pure Rust that runs on desktop and web, and -- the interesting part -- is fully scriptable through MCP. That means an agent can design, dimension, and iterate on real 3D parts programmatically, the same way it edits code today, instead of just generating renders or text descriptions. It's early, but it's a concrete example of agents doing mechanical design work, not just software -- worth watching if you build anything physical."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Two posts that actually show the workflow, not just the output.",
+        "items": [
+          {
+            "title": "Finding and fixing Android memory leaks with Perfetto, SQL, and AI agents",
+            "url": "https://perfetto.dev/blog/hunting-android-memory-leaks",
+            "source": "Hacker News",
+            "author": "lalitmaganti",
+            "body": "A Perfetto engineer walks through the actual loop for tracking down an Android memory leak: capture a heap/allocation trace with Perfetto, load it into the trace processor and query it with SQL to isolate which allocation sites keep growing across GC cycles, then hand those SQL results to an AI agent to correlate stack traces against the app's source and propose the fix. The SQL step does the heavy lifting of narrowing a huge trace down to a handful of suspect call sites; the agent's job is just reading code and suggesting the patch, not doing the detective work blind. The trace-query-then-agent pattern generalizes past memory leaks to any perf bug you can express as a SQL question over a trace."
+          },
+          {
+            "title": "Code-driven AI illustrations are more useful than images from image models",
+            "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+            "source": "Hacker News",
+            "author": "gmays",
+            "body": "Simon Willison argues -- and demonstrates -- that asking an LLM to write code which renders an illustration (SVG, Canvas, or similar) beats asking an image model to generate one. The workflow: prompt the model for a diagram or scene, get back actual markup instead of pixels, then iterate with specific edits like 'make the arrow thicker' or 'move the label left' the same way you'd iterate on any other code. Image models can't take that kind of precise follow-up edit without regenerating the whole image and hoping it stays consistent; code output just gets a diff. The tradeoff is you're limited to what's expressible in code -- no photorealism -- but for diagrams, flowcharts, and technical illustration it's both cheaper and more controllable."
+          }
+        ]
+      }
+    ],
+    "closing": "That's the scan -- back tomorrow with whatever ships overnight."
+  },
+  {
     "id": "2026-11-30",
     "date": "November 30, 2026",
     "title": "AI Pulse",
