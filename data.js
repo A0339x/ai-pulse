@@ -3,6 +3,97 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-03",
+    "date": "December 3, 2026",
+    "title": "AI Pulse",
+    "subtitle": "OpenAI widens its proactive assistant, agent frameworks add approval gates, and agents start driving CAD and pentests",
+    "intro": "OpenAI pushes its assistant to more users, crewAI and AutoGPT both ship real safety/autonomy upgrades, and DeepMind points a Gemma model at cancer research. On GitHub, plugin-first harnesses keep climbing while agents push into search infra, CAD, and pentesting. If you run agents against real tools, the crewAI approval-gate feature is the one worth reading closely.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "An assistant rollout widens, two agent frameworks add persistence and safety controls, and a new science model lands.",
+        "items": [
+          {
+            "title": "Bringing dots to more people in ChatGPT",
+            "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+            "source": "OpenAI",
+            "body": "Dots, OpenAI's proactive assistant that works across your apps rather than waiting for a prompt, is now available to every ChatGPT Plus subscriber worldwide instead of a limited pilot group. That means it's no longer something you had to get selected into -- if you're already paying for Plus, it's just there. The pitch is an assistant that notices things worth acting on (a changed slide, a pending IT request) instead of one you have to remember to open and ask. Worth testing against your own notifications and inbox to see where it actually saves a step versus adding noise."
+          },
+          {
+            "title": "crewAI 1.15.48",
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.48",
+            "source": "crewAI",
+            "body": "crewAI agents can now carry tool calls and results across conversation turns instead of losing that context every round, and you can pause a turn to require human approval before specific tools run. Add in load_skill now reading a skill's reference files directly, and MCP HTTP requests getting signed with httpx.Auth, and crewAI moves from single-shot tool loops toward something you can actually run unattended with a real human-in-the-loop gate before anything risky fires. If you've held off on giving crewAI agents write access to anything important, the approval-gate feature is the reason to look again."
+          },
+          {
+            "title": "AutoGPT Platform v0.12.2",
+            "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.2",
+            "source": "AutoGPT",
+            "body": "Otto, AutoGPT's agent, now drives an actual desktop browser through a fixed action set instead of staying confined to API calls, and there's a new Local PC companion installable with a single command and no Python setup, letting an agent operate directly on your own machine. This release also adds mobile chat actions and lets you choose where a given chat runs from the composer. Net effect: the gap between \"AutoGPT agent\" and \"something clicking around your actual desktop\" just got a lot smaller, and the install friction for trying that dropped to one command."
+          },
+          {
+            "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+            "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+            "source": "DeepMind",
+            "body": "New model in the Gemma family trained to predict how individual cells respond to a perturbation -- a drug, a gene edit -- without running the wet-lab experiment first. For cancer researchers that means screening far more hypotheses computationally before anyone touches a pipette, shrinking the loop between \"idea\" and \"experimental result.\" Being part of the Gemma line, expect it to be usable outside a locked API, so labs can adapt it to their own cell lines rather than treat it as a black box."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Plugin-first harnesses keep eating the leaderboard, and agents are pushing into search infra, CAD, and pentesting.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "290.5k",
+            "lang": "TypeScript",
+            "body": "DeepSeek's own coding harness, built around one idea: everything -- models, tools, UI panels, memory -- is a plugin you can swap in or out, rather than a fixed agent loop you're stuck with. It ships a plugin protocol (dsh-plugin) and lets anyone extend the harness without forking the core. That's turned it into a platform rather than a single tool, with a fast-growing ecosystem of community plugins covering model backends, automation, and even mobile remote control of your desktop. For builders tired of hard-coded agent loops in other CLIs, it's a chassis you actually own."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "23.5k",
+            "lang": "Rust",
+            "body": "One Rust binary that indexes code, docs, logs, and JSONL/CSV/PDF files for BM25 full-text search, vector search, and hybrid search, and exposes all of it through an MCP server plus an Elasticsearch-compatible API. The pitch: agents doing RAG or code search shouldn't need grep plus a vector DB plus a search cluster duct-taped together -- one binary should cover code search, log search, and persistent agent memory. It also ships \"Corpus Hub,\" hundreds of pre-built reference corpora you can mount instead of indexing from scratch. Useful if you're building agent memory or RAG without wanting to stand up Elasticsearch."
+          },
+          {
+            "title": "tangency-labs/solidcraft",
+            "url": "https://github.com/tangency-labs/solidcraft",
+            "source": "github.com",
+            "stars": "19.7k",
+            "lang": "Rust",
+            "body": "A parametric CAD application, boundary-representation modeling, built in pure Rust, that exposes its modeling operations through MCP. That means an agent can drive real CAD -- extrude, fillet, constrain -- the same way it drives a shell or a browser today, with desktop and web frontends sharing the same engine. It's an early but concrete sign that agent tool use is moving past code and browsers into mechanical design. Worth watching if you're automating anything that ends in a physical part."
+          },
+          {
+            "title": "BaaRai/ARTEX",
+            "url": "https://github.com/BaaRai/ARTEX",
+            "source": "github.com",
+            "stars": "30.5k",
+            "lang": "Go",
+            "body": "Self-hosted, model-agnostic autonomous penetration testing system that produces evidence-backed findings instead of just a list of maybe-vulnerabilities. It's a community continuation of the now-defunct Autumn-27/ARTEX project, AGPL-3.0, built to run agents against your own infrastructure via Docker. For security teams it's a look at where agentic pentesting is heading: less a chatbot suggesting exploits, more a full loop that scans, attempts, and documents proof for each finding it reports."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "One real step-by-step workflow this week: hunting Android memory leaks with trace data, SQL, and an agent layered on top.",
+        "items": [
+          {
+            "title": "Finding and fixing Android memory leaks with Perfetto, SQL, and AI agents",
+            "url": "https://perfetto.dev/blog/hunting-android-memory-leaks",
+            "source": "Hacker News",
+            "author": "lalitmaganti",
+            "body": "Walkthrough from the Perfetto team (Android's tracing toolkit) on hunting memory leaks without eyeballing a flame graph: capture a heap/memory trace with Perfetto, query it with SQL against Perfetto's trace processor to pull out allocation patterns, then hand those structured query results to an AI agent to spot the leaking pattern and suggest a fix. The useful part is the pipeline, not the AI step in isolation -- trace capture, then SQL over the trace instead of manual graph-reading, then an agent doing the pattern-matching across thousands of allocation records that a human would otherwise grind through by hand. If you're chasing native or Java heap growth on Android, the trace-plus-SQL approach is worth stealing even before you bolt an agent onto it."
+          }
+        ]
+      }
+    ],
+    "closing": "That's the scan -- see you tomorrow."
+  },
+  {
     "id": "2026-12-02",
     "date": "December 2, 2026",
     "title": "AI Pulse",
