@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-04",
+    "date": "December 4, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Gemini learns to redirect mid-chat, agent-harness repos keep eating the star charts, and nothing on Built With AI clears the bar",
+    "intro": "Today's shipping news skews infrastructure over headline model drops: Gemini's API gets a way to steer a live conversation without restarting it, and two agent frameworks push dense patch releases. On GitHub, the agent-harness land grab around DeepSeek keeps compounding, but the sharper picks solve real builder pain -- rate-limit pooling, agent-native search, and reining in over-engineering. Nothing in today's Built With AI queue documents an actual replicable workflow, so that section sits empty.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Less new-model-drop, more plumbing that removes friction you were already fighting.",
+        "items": [
+          {
+            "title": "Introducing mid-conversation instructions in the Gemini API",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+            "source": "Google AI",
+            "body": "Gemini API now lets you change instructions and tools mid-session instead of starting a new conversation. Previously, updating a system prompt or swapping which tools the model can call meant resetting context and losing history. The new mid-conversation update lets you inject fresh instructions or a new tool list partway through an existing session, and the model picks them up without a restart. Useful for anything long-running: a coding agent that gets new constraints halfway through a task, or a support bot that unlocks new tools once a user authenticates. It's in preview now via the Gemini API."
+          },
+          {
+            "title": "openclaw 2026.12.2",
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.2",
+            "source": "GitHub (openclaw/openclaw)",
+            "body": "openclaw's 2026.12.2 release lands 108 commits and 65 merged PRs from 38 contributors in one drop -- a lot of ground for a single point release on an open agent harness. The more interesting shift is how it's published: human-readable notes live on the docs site, but the raw changelog now also ships as plain Markdown specifically so agents and tooling can parse it directly, no scraping required. Small signal of a bigger trend -- release notes are starting to target AI readers as a first-class audience, not just the humans maintaining the project."
+          },
+          {
+            "title": "crewAI 1.15.49",
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.49",
+            "source": "GitHub (crewAIInc/crewAI)",
+            "body": "crewAI's 1.15.49 patch fixes three bugs you'd actually hit in production: RAG ingestion choking on BOM-prefixed XML (it now parses instead of reopening the source), agents incorrectly offering state-mutation tools when they can't change anything, and the Exa search tool dropping empty content-option dictionaries instead of preserving them. There's also a performance fix that resolves an agent's connected platform apps in one request instead of several. None of it is flashy, but if you're running crewAI agents against Exa or RAG pipelines, this release removes silent failure modes you'd otherwise be debugging blind."
+          },
+          {
+            "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+            "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+            "source": "OpenAI",
+            "body": "OpenAI and Salesforce just widened their plugin integration, so ChatGPT and OpenAI's \"dots\" assistants can now reach into Salesforce sales, marketing, and revenue-ops workflows directly instead of needing a human to bridge the two. Concretely: a dot can pull CRM records, update pipeline stages, or kick off a campaign workflow as part of a conversation, through the updated plugin rather than a custom integration you'd have to build yourself. If you're already on Salesforce and experimenting with ChatGPT Enterprise or dots, this is live today, not a roadmap item."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "The DeepSeek harness ecosystem dominates the charts, but the real finds solve specific builder pain.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "290.9k",
+            "lang": "TypeScript",
+            "body": "DeepSeek's agent harness is built entirely around the idea that nothing is core -- every capability, including things most frameworks hardcode, is a swappable plugin (the \"dsh-plugin\" format). That architecture is why it's already spawned its own ecosystem in days: free-model plugins, a desktop client, even a mobile port that controls your main machine remotely. At 290k+ stars it's the center of gravity for a new plugin economy right now. Worth a look if you're building your own agent harness and keep hitting the wall where \"just one more built-in feature\" turns your core into a monolith."
+          },
+          {
+            "title": "DietrichGebert/ponytail",
+            "url": "https://github.com/DietrichGebert/ponytail",
+            "source": "github.com",
+            "stars": "204.8k",
+            "lang": "JavaScript",
+            "body": "ponytail is a rules/skills plugin that pushes coding agents toward the smallest possible diff -- \"think like the laziest senior dev in the room.\" Instead of prompting an agent to be more capable, it constrains the agent against adding abstractions, new files, or dependencies unless the task genuinely requires them. It's a direct answer to the common complaint that coding agents over-engineer: wrapping simple fixes in new classes, configs, or frameworks nobody asked for. Ships as a Claude Code / Cursor rules plugin, and at 200k+ stars it's clearly hitting a nerve builders have been feeling for a while."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "45.7k",
+            "lang": "Go",
+            "body": "magpie pools every coding-plan subscription you're already paying for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code -- into one rotation, and automatically fails over to the next plan the moment one hits its quota. It works across Claude Code, Codex, and Claude Desktop, so you keep working through rate limits instead of waiting them out or juggling API keys by hand. The genuinely new idea: treat your stack of subscriptions as one shared capacity pool instead of separate silos, which matters once you're running agents hard enough to actually hit the caps."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "23.7k",
+            "lang": "Rust",
+            "body": "xerj is a single Rust binary that gives agents real search instead of grep. Point it at a codebase, docs, logs, JSONL/CSV, or PDFs and it indexes everything for BM25, vector, and hybrid search, then serves it over an Elasticsearch-compatible API and as an MCP server agents can call directly. It also doubles as agent memory storage, and \"Corpus Hub\" hosts shared reference corpora other agents can query. If you've been duct-taping grep and a vector DB together for RAG or agent memory, this replaces both with one binary and no cluster to run."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's queue actually walks through a build end to end.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan -- back tomorrow with whatever ships overnight."
+  },
+  {
     "id": "2026-12-03",
     "date": "December 3, 2026",
     "title": "AI Pulse",
