@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-05",
+    "date": "December 5, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Gemini lets you steer mid-chat, DeepSeek's harness goes full-plugin, and someone built a CAD app agents can drive",
+    "intro": "Today's shipping news is mostly API plumbing and pricing, not new models -- the interesting moves are in how you talk to agents mid-session and how much enterprises are willing to subsidize access. On GitHub, the plugin-everything philosophy keeps winning, and infra for agents (search, CAD, subscription pooling) is where the real novelty lives. Nothing in today's build write-ups cleared the bar for a full workflow breakdown, so that section's thin.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Less new model, more new plumbing -- mid-chat API control, a government pricing deal, and two agent-framework point releases.",
+        "items": [
+          {
+            "title": "Introducing mid-conversation instructions in the Gemini API",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+            "source": "Google AI",
+            "body": "You can now change instructions and swap tool sets mid-conversation in the Gemini API without restarting the session. Before this, changing the system prompt or tool list meant killing the context and starting over, which broke any long-running agent loop. Now you inject new guidance or a new toolset into a live conversation and the model picks it up immediately, mid-stream. That matters for anything long-lived -- a support agent that needs new tools partway through a ticket, or a coding agent that should drop a tool once a task phase ends. It's a small API surface change with a real effect on how you architect multi-turn agents."
+          },
+          {
+            "title": "Expanding AI access for California's public servants",
+            "url": "https://openai.com/index/expanding-ai-access-california-government",
+            "source": "OpenAI",
+            "body": "OpenAI dropped the monthly per-user platform fee for ChatGPT Enterprise for eligible California state and local agencies, plus 50% off usage on top. That's a new pricing tier, not a feature -- government buyers can now get enterprise-grade ChatGPT at a fraction of commercial cost. It's the latest in a string of public-sector discount deals from the big labs, and it signals where the next wave of seat growth is coming from: not more individual developers, but entire government workforces getting issued accounts. If you work with or sell into public-sector IT, this changes the procurement math starting today."
+          },
+          {
+            "title": "openclaw 2026.12.3",
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.3",
+            "source": "openclaw/openclaw",
+            "body": "Plugins installed via an interrupted setup now can't load until their requested capabilities get explicit approval, closing a window where a half-finished install could quietly gain permissions. WhatsApp and Matrix messaging now deny messages outright when an allowlist resolves to zero usable entries, instead of failing open. Model fallback also got de-duplicated so a failover doesn't double-fire the same call. None of this is flashy, but if you're running openclaw as your agent harness, the plugin-approval gap was a real security hole and it's closed as of today."
+          },
+          {
+            "title": "crewAI 1.15.50",
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.50",
+            "source": "crewAI",
+            "body": "Resumed tool calls that need human approval can now carry a specified reason, so a paused agent run shows why it's waiting instead of just sitting there. The release also fixes schema preservation in strict anyOf/oneOf validation (a real bug if you're using structured outputs with unions) and optimizes managed-agent state saving to run once per turn instead of repeatedly. It also bumps the required transformers version over a security advisory. If you're running crewAI crews with human-in-the-loop approval steps, upgrade for the approval-reason field alone."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Plugin-first agent architecture, subscription pooling, and agent-usable infra (search, CAD) are the throughlines this week.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "291k",
+            "lang": "TypeScript",
+            "body": "DeepSeek's own agent harness, built on the premise that every piece of functionality -- models, tools, messaging channels, even UI -- is a plugin with no privileged core. That's a different bet than most agent frameworks, which bolt plugins onto a fixed runtime. It's already the most-starred repo in the space, likely because DeepSeek is shipping it as the reference implementation for their own models, and a thriving plugin ecosystem (see the free-model plugin below) has sprung up around it almost immediately. Worth a look if you're building a harness and want to see plugin-first done at scale."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "46k",
+            "lang": "Go",
+            "body": "Pools every coding subscription you already pay for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code -- behind one interface, and automatically fails over to the next plan when one runs out of quota. It plugs into Claude Code, Codex, Claude Desktop, and other agent clients so you don't have to manually juggle accounts when you hit a rate limit mid-task. The novel part isn't the proxying, it's treating multiple paid subscriptions as one elastic quota pool. If you're burning through several coding-plan subscriptions a month, this is the tool that stops you babysitting which one is still alive."
+          },
+          {
+            "title": "tangency-labs/solidcraft",
+            "url": "https://github.com/tangency-labs/solidcraft",
+            "source": "github.com",
+            "stars": "20k",
+            "lang": "Rust",
+            "body": "A parametric 3D CAD application built from scratch in Rust, with automation exposed through MCP -- meaning an agent can drive the CAD engine directly instead of screen-scraping a GUI. It runs on desktop and in the browser off the same core. CAD has mostly been closed off from agent tooling because the incumbents (SolidWorks, Fusion) don't expose clean automation surfaces; this is a from-scratch alternative built with agent-drivability as a first-class goal. If you're exploring agents that design physical parts, not just write code, this is the first serious open attempt at that stack."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "23.9k",
+            "lang": "Rust",
+            "body": "A single Rust binary that indexes code, docs, logs, and JSONL/CSV/PDF files, then serves BM25, vector, and hybrid search over all of it through an Elasticsearch-compatible API and an MCP server. It's pitched as code search without grep and as agent memory/RAG infra you don't have to assemble from five separate services. The 'Corpus Hub' piece adds hundreds of pre-built reference corpora you can mount directly. For anyone tired of duct-taping a vector DB, a BM25 index, and an MCP wrapper together for every agent project, this collapses that into one binary."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's HN roundup documented an actual tools-in-order, what-broke workflow -- so this section sits empty today.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan -- back tomorrow with whatever ships overnight."
+  },
+  {
     "id": "2026-12-04",
     "date": "December 4, 2026",
     "title": "AI Pulse",
