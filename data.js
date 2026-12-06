@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-06",
+    "date": "December 6, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Crypto cracks, API sessions get steerable, and CAD learns MCP",
+    "intro": "Today's shipping news skews infrastructural: a joint crypto disclosure from OpenAI and Anthropic, a Gemini API feature that kills session restarts, and a new DeepMind model for cell biology. GitHub's climbing list is dominated by agent-harness tooling, with one real surprise -- a Rust CAD app built for agents to drive directly over MCP. Nothing in today's Hacker News pile had the receipts to back up a real build writeup, so Built With AI sits out today.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Security disclosures, API upgrades, and a new cell-biology model from the labs.",
+        "items": [
+          {
+            "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+            "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+            "source": "OpenAI",
+            "body": "OpenAI and Anthropic jointly disclosed real weaknesses in cryptography schemes still running across the live internet, found through AI-assisted security research. NIST's post-quantum standards aren't affected -- those hold up -- but classical schemes in production today do have holes. Both labs are using the finding to push for faster migration to PQC. What's notable isn't just the bug: it's two competing labs running adversarial crypto research at this scale and choosing to publish jointly instead of sitting on the results or racing to exploit them first."
+          },
+          {
+            "title": "Introducing mid-conversation instructions in the Gemini API",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+            "source": "Google AI",
+            "body": "The Gemini API now lets you inject new system-level instructions and swap available tools partway through a live conversation, without restarting the session or replaying history. Before this, changing an agent's instructions or toolset meant spinning up a fresh context window -- expensive and disruptive for long-running agents that need to shift behavior mid-task, like moving from research mode to writing mode, or revoking a tool after a user action. Now you can steer a session directly: add constraints, swap personas, or grant and revoke tool access on the fly, mid-stream."
+          },
+          {
+            "title": "Expanding AI access for California's public servants",
+            "url": "https://openai.com/index/expanding-ai-access-california-government",
+            "source": "OpenAI",
+            "body": "California state and local government agencies can now get ChatGPT Enterprise with zero monthly per-user platform fee and 50% off usage costs, available on request via quote. That's a distinct pricing tier from the standard Enterprise deal, built specifically for public-sector budgets that can't absorb per-seat SaaS pricing at scale. It's the same playbook OpenAI has run with other government partnerships this year: discounted or free access as a wedge into public-sector workflows, trading short-term revenue for deeper institutional lock-in before procurement cycles catch up."
+          },
+          {
+            "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+            "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+            "source": "DeepMind",
+            "body": "Google DeepMind released CellGemma, a model that predicts how individual cells respond to a given perturbation -- a drug compound, a genetic edit -- without running the wet-lab experiment first. It's trained on large-scale single-cell perturbation data and built on the Gemma model family. For cancer researchers, that means screening thousands of candidate interventions computationally before committing lab time and reagents to the handful worth testing physically. It extends DeepMind's push to make biology queryable, following AlphaFold's structure predictions with response predictions at the cellular level."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent harnesses dominate, but a Rust CAD app for agents stands out.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "291.5k",
+            "lang": "TypeScript",
+            "body": "DeepSeek's own agent harness treats everything -- model providers, tools, UI, even the plugin loader itself -- as a swappable plugin. Install dsh, then bolt on whatever models, tool integrations, or UI skins you want from a community plugin ecosystem, instead of forking the harness itself. It's the same bet Claude Code and VS Code extensions made about host apps with infinite surface area, applied to an agent runtime. With nearly 300k stars, it's become the default substrate a big chunk of the Chinese AI tooling ecosystem builds on -- several other fast-growing repos this week are plugins or ports built directly on top of it."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "46.2k",
+            "lang": "Go",
+            "body": "Magpie pools every coding-assistant plan you already pay for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code -- into one capacity pool and routes your agent's requests across them. When one plan hits its usage cap, Magpie fails over to the next automatically, so Claude Code, Codex, or Claude Desktop keep working without you manually swapping API keys mid-task. It's a direct response to the reality of juggling multiple paid coding-agent subscriptions: nobody wants to babysit rate limits across five billing dashboards while an agent is mid-task."
+          },
+          {
+            "title": "tangency-labs/solidcraft",
+            "url": "https://github.com/tangency-labs/solidcraft",
+            "source": "github.com",
+            "stars": "20.2k",
+            "lang": "Rust",
+            "body": "SolidCraft is a full parametric CAD application -- boundary representation modeling, the real CAD data structure, not a mesh toy -- built from scratch in Rust, with desktop, web, and MCP-driven automation as first-class targets. The MCP part is the interesting bit: because CAD operations are exposed over MCP, an agent can drive real parametric modeling the same way it drives a browser or filesystem today. That opens the door to 'describe the part, the agent models it' workflows in mechanical design, a space open-source CAD tooling has mostly ignored while 3D printing and game-asset generation absorbed the AI attention."
+          },
+          {
+            "title": "DietrichGebert/ponytail",
+            "url": "https://github.com/DietrichGebert/ponytail",
+            "source": "github.com",
+            "stars": "205.9k",
+            "lang": "JavaScript",
+            "body": "Ponytail is a set of Claude Code and Cursor rules built around one idea: the best code is the code you never wrote. Instead of agent skills that add capability, these actively bias the agent toward smaller diffs, reuse over new abstractions, and deletion over wrapping. It's a direct counter to the default failure mode of agentic coding -- agents that solve problems by adding files, config, and dependencies, because generating code is what they're rewarded for. If your agent's PRs keep growing scope instead of shrinking it, this rules pack targets that incentive directly."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's pile had the receipts to back up a real build writeup.",
+        "items": []
+      }
+    ],
+    "closing": "Back tomorrow with whatever ships next."
+  },
+  {
     "id": "2026-12-05",
     "date": "December 5, 2026",
     "title": "AI Pulse",
