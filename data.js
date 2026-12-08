@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-08",
+    "date": "December 8, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Google lets you steer Gemini mid-chat, agents learn restraint, and two labs jointly flag a crypto weakness",
+    "intro": "Shipping news skews serious today: a joint OpenAI/Anthropic crypto disclosure, a new DeepMind model for cancer research, and a sharper Gemini API primitive. On GitHub, the standout repos aren't flashier SDK wrappers -- they're an agent that knows when to do less, a one-binary search engine for agent memory, and a pentesting bot that shows its work. Nothing in today's build logs cleared the bar for a real end-to-end workflow writeup, so Built With AI sits empty.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Four real changes today: a new Gemini API primitive, a cancer-research model, an agent harness patch, and a joint crypto warning from the two biggest labs.",
+        "items": [
+          {
+            "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+            "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+            "source": "OpenAI",
+            "body": "OpenAI and Anthropic jointly disclosed weaknesses in cryptography schemes used widely online, likely surfaced through AI-assisted cryptanalysis, and confirmed that NIST's post-quantum standards aren't affected. Both labs are pushing for faster adoption of those post-quantum standards as a result. Two frontier labs coordinating a disclosure like this is itself new -- it signals AI-assisted security research is now good enough to find real flaws in production crypto, and that the labs are treating that capability as something to manage responsibly rather than just publish. If you maintain anything touching TLS or key exchange, this is worth a read before your next audit."
+          },
+          {
+            "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+            "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+            "source": "DeepMind",
+            "body": "DeepMind released CellGemma, a new model in the Gemma family trained to predict how individual cells respond to perturbations like drug exposure or gene edits. Instead of running every experiment in a wet lab, researchers can now simulate the response computationally first and prioritize which experiments are worth running. It's aimed squarely at cancer research, where screening thousands of drug-cell combinations physically is slow and expensive. Builders working in bio or pharma ML now have an open model purpose-built for this prediction task instead of adapting a general-purpose one."
+          },
+          {
+            "title": "openclaw 2026.12.4",
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.4",
+            "source": "GitHub / openclaw",
+            "body": "This release closes a real access-control bug: in shared chat sessions, if a restart happened and the original requester's identity wasn't saved, interrupted work could resume with whoever else had joined the session inheriting the original owner's access. That's now fixed. Separately, model permission policies now apply to voice, transcription, and media generation calls, not just chat, and a policy with no explicit allowlist no longer silently blocks non-chat models it never meant to restrict. If you run openclaw in any shared or multi-tenant setup, update now."
+          },
+          {
+            "title": "Introducing mid-conversation instructions in the Gemini API",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+            "source": "Google AI",
+            "body": "The Gemini API now lets you inject new instructions or swap the available tool set partway through an active conversation, without restarting the session or losing context. Previously, changing the system prompt or tool list meant starting a fresh session and rebuilding state. That mattered for long-running agents where requirements shift mid-task -- tightening a guardrail, adding a tool the agent didn't have access to at kickoff, or changing tone once a conversation moves in an unexpected direction. Now you can steer the agent live instead of restarting it from scratch."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "This week's star gains skew toward infra that makes agents more capable, not prettier wrappers around the same SDK calls.",
+        "items": [
+          {
+            "title": "DietrichGebert/ponytail",
+            "url": "https://github.com/DietrichGebert/ponytail",
+            "source": "github.com",
+            "stars": "206.6k",
+            "lang": "JavaScript",
+            "body": "A rules pack for coding agents built around one idea: the best code is the code you never wrote. Install it as a skill in Claude Code or Cursor and it pushes the agent to solve problems by deleting, reusing, or simplifying before it reaches for a new file, class, or abstraction. Most agent tooling optimizes for getting a task done; this optimizes for getting it done with the smallest possible diff. Useful for teams tired of reviewing bloated AI-generated PRs that solve a two-line problem with a new framework layer."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "25.6k",
+            "lang": "Rust",
+            "body": "A single Rust binary that gives agents BM25, vector, and hybrid search over code, docs, logs, JSONL/CSV, and PDFs, exposed through an Elasticsearch-compatible API and an MCP server. Point any MCP-aware agent at it and it gets code search without grep plus a durable memory layer, no vector database setup required. It also ships a 'Corpus Hub' of prebuilt reference corpora you can mount in. The pitch is consolidation: skip assembling the usual RAG stack and get search, memory, and retrieval from one binary."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "46.6k",
+            "lang": "Go",
+            "body": "Pools every AI plan you already pay for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code, and more -- behind one local endpoint, and automatically fails over to the next plan when one hits its quota. It plugs into Claude Code, Codex, Claude Desktop, and other agent CLIs without changing how you invoke them. The novel part isn't the proxying, it's the framing: instead of picking one coding agent and living within its rate limits, your subscriptions become one pooled resource the router draws from as needed."
+          },
+          {
+            "title": "BaaRai/ARTEX",
+            "url": "https://github.com/BaaRai/ARTEX",
+            "source": "github.com",
+            "stars": "34.2k",
+            "lang": "Go",
+            "body": "A self-hosted, model-agnostic autonomous penetration testing system: point it at an authorized target and it runs recon and exploitation attempts, then produces evidence-backed findings instead of a vague vulnerability scan report. It's a community continuation of the Autumn-27/ARTEX project, licensed AGPL-3.0. Built for bug bounty hunters and internal red teams who want an agent that documents its reasoning and proof of exploitation step by step, rather than a scanner that just flags a CVE number and moves on."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's build posts actually walked through a reproducible workflow, so this section sits empty.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan -- back tomorrow."
+  },
+  {
     "id": "2026-12-06",
     "date": "December 6, 2026",
     "title": "AI Pulse",
