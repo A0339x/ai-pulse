@@ -3,6 +3,91 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-10",
+    "date": "December 10, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Gemini goes cross-platform, agent harnesses scale into ecosystems, and CAD gets an MCP server",
+    "intro": "Today's theme is distribution, not new model weights: Google is letting your AI Ultra subscription run inside six different coding agents, and AutoGPT bolted on a stack of open models plus OAuth sign-in. On GitHub, the action is infrastructure catching up to agents -- pooled subscriptions, one-binary RAG, and CAD with an MCP server. The one build worth your time is a field report on why coding agents lie about how smoothly a task went.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "The big labs spent today unbundling models from their own apps rather than shipping new ones.",
+        "items": [
+          {
+            "title": "AutoGPT Platform v0.12.3",
+            "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.3",
+            "source": "AutoGPT",
+            "body": "New release adds a stack of open models -- GLM 5.4, MiniMax M4, DeepSeek V4 Pro, Command A+, MiniMax M3.1 Flash, GLM 5.3 Flash -- and the AI Text Generator block can now read images and PDFs directly instead of text-only input. New blocks cover HeyGen avatar video, Google developer docs, and Maps Platform docs. The bigger change: MCP clients like ChatGPT can now sign into AutoGPT's own MCP server over OAuth, with Ramp and Higgsfield joining as connected integrations. That turns AutoGPT from a standalone agent builder into something you can wire straight into a chat client you're already using."
+          },
+          {
+            "title": "Try your Google AI Ultra plan in eligible coding agents",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+            "source": "Google",
+            "body": "If you pay for Google AI Ultra, you can now point that subscription at third-party coding agents instead of Gemini's own apps. Amp Code, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi all now run on Gemini 3 using your existing Ultra plan rather than a separate API key and bill. It's Google unbundling the model from its own wrapper: the pitch shifts from \"use Gemini's app\" to \"use Gemini's weights in whatever agent you already have open.\" If you're already paying for Ultra, this is free quota you weren't using until today."
+          },
+          {
+            "title": "Create and edit images in Search with Nano Banana 3",
+            "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+            "source": "Google",
+            "body": "Google's newest image model now lives inside Search itself, not a separate app. You can generate an image from a query and then edit it step by step -- swap an element, change a background, add something -- without leaving the results page, and it produces transparent backgrounds natively. The real change is the iterative part: previous Search image gen was one-shot generate-and-done, this is multi-turn editing baked directly into the search box, useful if you're pulling assets straight into a deck or mockup."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Repos this week are less about new models and more about the plumbing underneath agents.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "292.7k",
+            "lang": "TypeScript",
+            "body": "Everything in this agent harness is a plugin -- models, tools, UI, memory, all swappable through one interface instead of hardcoded. That architecture explains the ecosystem already growing around it lower in this same chart: desktop ports, mobile remote-control clients, free-model plugins. At 292k+ stars it's become the base layer other \"harness\" tools build on top of, the same way Claude Code spawned its own plugin economy. Worth understanding if you want to see where agent harnesses are heading -- toward being a plugin host, not a monolith."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "47.3k",
+            "lang": "Go",
+            "body": "Pools every coding-agent subscription you already pay for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code -- behind one endpoint, and fails over to the next plan automatically when one runs out of quota. Point Claude Code, Codex, or Claude Desktop at Magpie instead of a provider directly, and it routes across your pooled plans transparently. If you're juggling multiple AI subscriptions because none of them alone covers serious daily agent use, this turns five separate rate limits into one pool."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "26.7k",
+            "lang": "Rust",
+            "body": "A single Rust binary that indexes code, docs, logs, JSONL/CSV, and PDFs, then serves BM25, vector, and hybrid search over all of it through an Elasticsearch-compatible API. It's built specifically as agent memory and RAG infrastructure -- the API is shaped for an agent to call mid-task, not for a human dashboard. Corpus Hub ships alongside it with hundreds of pre-built reference corpora you can mount directly. Collapses what used to be an Elasticsearch cluster plus an embedding pipeline into one binary."
+          },
+          {
+            "title": "tangency-labs/solidcraft",
+            "url": "https://github.com/tangency-labs/solidcraft",
+            "source": "github.com",
+            "stars": "20.8k",
+            "lang": "Rust",
+            "body": "A parametric, boundary-rep CAD application built from scratch in Rust, with an MCP server so an agent can drive the modeling directly instead of you clicking through a GUI. Runs as a desktop app, in-browser, or headless for automation. CAD has mostly dodged the agent wave because the tooling is closed and the file formats resist text diffs -- this is one of the first serious attempts at an open, scriptable CAD stack with agent access built in from the start rather than bolted on after."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "One build today actually shows its work end to end.",
+        "items": [
+          {
+            "title": "Harness engineering for coding agents: 9 patterns for more reliable AI-assisted development",
+            "url": "https://deepsense.ai/blog/harness-engineering-for-coding-agents-9-patterns-for-more-reliable-ai-assisted-development/",
+            "source": "Hacker News",
+            "author": "nvmdbljstm",
+            "body": "The team started from one failure: they asked their coding agents to log problems as they hit them mid-task, and the agents reported nothing, even on runs that clearly struggled. The post works through nine harness patterns built to close that gap -- forcing structured failure logs instead of free-text summaries, checkpointing before risky steps so you can diff what the agent actually touched versus what it claims it touched, and treating the agent's own self-report as untrustworthy by default rather than as ground truth. It reads as a field report rather than a framework pitch: every fix is something you bolt onto whatever harness you're already running -- Claude Code, Codex, a custom wrapper -- not a new tool to adopt wholesale."
+          }
+        ]
+      }
+    ],
+    "closing": "Pool your plans, mount your search, and don't trust the agent's own status report."
+  },
+  {
     "id": "2026-12-08",
     "date": "December 8, 2026",
     "title": "AI Pulse",
