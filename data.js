@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-11",
+    "date": "December 11, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Provenance checks go public, Hermes rolls up 311 PRs, and DeepSeek's harness explodes on GitHub",
+    "intro": "Today is about plumbing. Google opens up AI-content verification as an API, Hermes Agent cuts a big stable tag, and the GitHub chart is dominated by harnesses and plan-pooling tools. The thing to watch is the DeepSeek Harness plugin ecosystem, which now fills a big chunk of the trending list.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Verification tooling and a big agent patch release.",
+        "items": [
+          {
+            "title": "New updates to SynthID Detector",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+            "source": "Google AI",
+            "body": "SynthID Detector now checks C2PA Content Credentials, so one tool reads both Google's invisible watermark and the open provenance metadata other vendors attach. Google also launched the Verify AI API. That means you can run provenance checks from your own code instead of pasting files into a web UI. If you run a moderation queue, an upload pipeline, or any product that needs to ask whether a piece of media came from a model, this is the new hook. The summary doesn't cover rate limits or pricing, so check the docs before you wire it in."
+          },
+          {
+            "title": "Hermes Agent v1.0.1",
+            "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
+            "source": "GitHub (NousResearch)",
+            "body": "Hermes Agent v1.0.1 is a patch tag that rolls up about 311 merged PRs since v1.0.0. The window covers 1,481 non-merge commits and 3,044 changed files. The tag lands as a stable release across the GitHub release (CLI and installers), the Microsoft Store app, Docker, and Hermes Cloud, so every install path moves to the same build. The curated release notes are held for v1.1.0, so the changelog for this tag is thin. If you run Hermes in Docker or from the CLI, this is the new stable baseline."
+          },
+          {
+            "title": "Search Live adds new visual responses for your voice conversations",
+            "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+            "source": "Google AI",
+            "body": "Search Live now answers with visuals as well as voice. You talk to it, and it puts supporting visual responses on screen while the conversation goes on. Voice-only answers were the limit before, and that made anything spatial or list-shaped awkward to ask about. The URL points to Gemini 4 Live behind the feature. The summary gives no rollout details, so availability by region and platform is still unclear."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Harnesses, plan pooling, and agent-native tooling take the top of the chart.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "293.2k",
+            "lang": "TypeScript",
+            "body": "DeepSeek Harness (dsh) is an agent harness built on one idea: everything is a plugin. The plugin surface is the story. Several of the other repos on today's chart are dsh plugins or clients: a desktop app, an Android port that also remote-controls your computer, and a free-model plugin. When a harness grows an ecosystem that fast, the extension API is the part to read first. It's the one to watch if you want a coding agent you can reshape instead of one you configure."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "47.7k",
+            "lang": "Go",
+            "body": "Magpie pools every coding plan you already pay for, including Claude, ChatGPT, Copilot, GLM Coding Plan, and Kimi Code, and exposes them to any agent. That covers Claude Code, Codex, and Claude Desktop. When one plan runs out of quota, the next takes over. The novel part is that it treats subscriptions as a failover pool instead of one account per tool. It's a Go binary, aimed at anyone who hits rate limits mid-session and keeps several subscriptions around."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "17.6k",
+            "lang": "Rust",
+            "body": "Sculta is a 1.2 MB pure-Rust 3D modeling engine built for agents. It's pitched as an independent alternative to headless Blender. It does B-rep modeling and ships with a CLI and an MCP server, so an agent can build geometry through tool calls and export to formats like glTF and 3MF. It's tiny, so it drops into containers where a full Blender install would be painful. It's for anyone who wants an agent to produce printable or renderable models."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "26.9k",
+            "lang": "Rust",
+            "body": "Xerj is a single Rust binary that indexes code, docs, logs, JSONL/CSV, and PDFs, then serves BM25, vector, and hybrid search over them. It runs as an MCP server for agents and exposes an Elasticsearch-compatible API. The pitch is code search without grep, plus agent memory and RAG from one tool instead of three. A Corpus Hub also serves prebuilt reference memory corpora. It's for people who want their agent's retrieval layer to be one binary they can run locally."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's list documents a full build end-to-end.",
+        "items": []
+      }
+    ],
+    "closing": "Harnesses are the new frameworks. See you tomorrow."
+  },
+  {
     "id": "2026-12-10",
     "date": "December 10, 2026",
     "title": "AI Pulse",
