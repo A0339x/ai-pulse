@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-12",
+    "date": "December 12, 2026",
+    "title": "AI Pulse",
+    "subtitle": "GPT-6.3 Astra lands, agent tools scramble to support it, and DeepSeek's harness explodes on GitHub",
+    "intro": "OpenAI shipped GPT-6.3 Astra yesterday, and the tooling around it is already catching up. On GitHub, plugin-based agent harnesses and plan-pooling proxies are where the stars are going. Watch the Astra support in your agent runtime first.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "A new flagship model, and the tools that already support it.",
+        "items": [
+          {
+            "title": "Introducing GPT-6.3 Astra",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+            "source": "OpenAI",
+            "body": "OpenAI released GPT-6.3 Astra, which it calls its new flagship model for your hardest work. It hit the top of Hacker News with over 1,200 points. One third-party writeup on Artificial Analysis puts it one point behind Claude Fable 5.2 on its intelligence index at roughly 4x lower cost per task. That's a single outside benchmark, so check it against your own workloads. The cost gap is the part worth testing if you run agents that burn lots of tokens."
+          },
+          {
+            "title": "openclaw v2026.12.10",
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.10",
+            "source": "GitHub (openclaw)",
+            "body": "openclaw now works with GPT-6.3 Astra on day one. The bundled Codex runtime recognizes the model, so ChatGPT subscribers no longer hit the \"needs a newer Codex\" error. The bigger addition is a new reasoning mode. Run `/think persistent` and Astra gets one 24-hour deadline that carries across tool calls, compaction and replay. It works in Codex and on the direct OpenAI Responses API. Long agent runs no longer reset the reasoning budget at every tool call."
+          },
+          {
+            "title": "New updates to SynthID Detector",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+            "source": "Google AI",
+            "body": "SynthID Detector now checks C2PA Content Credentials, so one tool covers both Google's invisible watermark and the open provenance standard. Google also launched the Verify AI API. You can now script provenance checks instead of uploading files by hand. If you moderate user uploads or build anything that ingests images, this is a callable endpoint for the question of whether the content is AI-made."
+          },
+          {
+            "title": "Hermes Agent v1.0.2",
+            "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2",
+            "source": "GitHub (NousResearch)",
+            "body": "Hermes Agent v1.0.2 ships the desktop builds that v1.0.1 left out. That means a macOS app, Windows installers for x64 and arm64, Linux AppImages for x64 and arm64, and a Microsoft Store app. Docker and the CLI are covered too. It also carries everything from v1.0.1 plus fixes merged since. Full curated notes arrive with v1.1.0, so this one is mostly about getting the native installs."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Plugin-first harnesses and plan-pooling proxies are pulling the stars.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "293.6k",
+            "lang": "TypeScript",
+            "body": "DeepSeek Harness (dsh) is an agent harness built on one idea: everything is a plugin. Instead of a fixed set of built-in behaviors, capabilities are installed as plugins. The ecosystem is already forming around it, with a desktop app, a mobile client that can also remote-control your computer, and plugin packs. At almost 294k stars it's the center of gravity this week. If you want an agent runtime you can reshape piece by piece, start here."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "47.9k",
+            "lang": "Go",
+            "body": "Magpie pools every AI plan you pay for and lets any agent use them. That covers Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more. Point Claude Code, Codex or Claude Desktop at it. When one plan runs out of quota, the next one takes over. It targets people who juggle several subscriptions and are tired of hitting rate limits mid-task."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "27.0k",
+            "lang": "Rust",
+            "body": "Xerj is a single Rust binary that works as a search engine and MCP server for agents. It indexes code, docs, logs, JSONL, CSV and PDFs. It supports BM25 full-text, vector and hybrid search, with an Elasticsearch-compatible API. The pitch is code search without grep, plus agent memory and RAG from one tool. It also offers a Corpus Hub of reference memory corpora. It's aimed at anyone wiring retrieval into a coding agent without standing up a separate stack."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "18.6k",
+            "lang": "Rust",
+            "body": "Sculta is a 1.2 MB pure-Rust 3D modeling engine built for agents. It pitches itself as an independent alternative to headless Blender. It does B-rep modeling and ships a CLI and an MCP server, with 3MF and glTF in the topic list. Agents can generate and edit solid geometry through tool calls without a heavy dependency. It suits anyone prototyping agent-driven CAD or 3D printing workflows."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing today documented a full build end-to-end.",
+        "items": []
+      }
+    ],
+    "closing": "Astra is out, the harnesses are racing to support it, and the benchmarks will settle by Monday."
+  },
+  {
     "id": "2026-12-11",
     "date": "December 11, 2026",
     "title": "AI Pulse",
