@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-13",
+    "date": "December 13, 2026",
+    "title": "AI Pulse",
+    "subtitle": "GPT-6.3 Astra lands, Gemini 4 moves into third-party coding agents, and DeepSeek Harness takes over GitHub",
+    "intro": "OpenAI shipped a new flagship and Google is putting Gemini 4 inside other people's agents. On GitHub, the DeepSeek Harness plugin ecosystem dominates the climbers. Watch the plan-pooling and provider-proxy tools too, since they change what you can run with the subscriptions you already pay for.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "A new flagship model, Gemini 4 in your agent of choice, and a verification API.",
+        "items": [
+          {
+            "title": "Introducing GPT-6.3 Astra",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+            "source": "OpenAI",
+            "body": "OpenAI released GPT-6.3 Astra, its new flagship model for the hardest work. It replaces GPT-6.2 Astra at the top of the lineup. The announcement is short on detail in the source feed, so benchmarks, pricing and API availability need a check on the post itself. The Mazda design-agent story and the cryo-EM benchmark that OpenAI published this week both ran on the Astra line, which signals where the company is pointing it: long, tool-heavy agent runs in engineering and science, not just chat."
+          },
+          {
+            "title": "Try your Google AI Ultra plan in eligible coding agents",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+            "source": "Google AI",
+            "body": "Google AI Ultra subscribers can now use Gemini 4 directly inside third-party coding agents with their existing plan. Launch partners are Amp Code, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode and Pi. You no longer need a separate API key or a Google-only tool to get Gemini 4 into your agent loop. Sign in with the Ultra account and the agent runs on your plan's quota. If you already pay for Ultra, your agent of choice just got a new model option at no extra cost."
+          },
+          {
+            "title": "New updates to SynthID Detector",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+            "source": "Google AI",
+            "body": "SynthID Detector now reads C2PA Content Credentials alongside Google's own watermark, so one check covers both provenance signals. Google also launched the Verify AI API, which exposes that check programmatically. You can wire provenance checks into an upload pipeline or moderation queue instead of pasting files into a web tool. The detector still can't prove a file is human-made, only that a known signal is present or absent."
+          },
+          {
+            "title": "nousresearch/hermes-agent v1.0.3",
+            "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3",
+            "source": "GitHub",
+            "body": "Hermes Agent v1.0.3 is a stable patch release that rolls up about 372 merged PRs since v1.0.2. It ships across every channel at once: macOS, Windows and Linux desktop apps, the Microsoft Store app, the CLI, Docker and Hermes Cloud. Windows users on v1.0.0 through v1.0.2 who installed through the Store-style App Installer have specific update steps in the notes, so read those before updating. Curated release notes arrive with v1.1.0. Hermes is also one of the launch agents for Gemini 4 on Google AI Ultra."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "DeepSeek Harness spawned an ecosystem overnight, plus tools for pooling plans and routing models.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "294.1k",
+            "lang": "TypeScript",
+            "body": "DeepSeek Harness (dsh) is an agent harness built on one idea: everything is a plugin. The core stays small and features such as tools, providers and UI plug in through a Cordis-based plugin system. That explains the ecosystem around it. Desktop apps, an Android build and free-model plugins already exist as separate repos. The star count is huge, so expect rough edges, but the plugin architecture is the part to study if you build agent tooling."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "48.2k",
+            "lang": "Go",
+            "body": "Magpie pools every coding plan you pay for, including Claude, ChatGPT, Copilot, GLM Coding Plan and Kimi Code, and exposes them to any agent such as Claude Code, Codex or Claude Desktop. When one plan hits its limit, the next takes over. You stop babysitting quotas across subscriptions and run long sessions without a hard stop. It is a small Go service. Check each provider's terms before you pool accounts."
+          },
+          {
+            "title": "lidge-jun/opencodex",
+            "url": "https://github.com/lidge-jun/opencodex",
+            "source": "github.com",
+            "stars": "19.0k",
+            "lang": "TypeScript",
+            "body": "Opencodex is a provider proxy that lets OpenAI Codex and Claude Code talk to any model. Point the Codex CLI, app or SDK, or Claude Code, at Claude, Gemini, Grok, DeepSeek or a local Ollama model and keep your usual interface. It translates between the protocols so the harness doesn't know the difference. It's useful if you like one agent's workflow but want to swap the model behind it."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "27.0k",
+            "lang": "Rust",
+            "body": "Xerj is a single Rust binary that indexes code, docs, logs, JSONL, CSV and PDFs, then serves BM25, vector and hybrid search over them. It runs as an MCP server, so agents get code search without grep and a persistent memory store. The API is Elasticsearch-compatible, so existing clients work. It also offers Corpus Hub, which serves prebuilt reference memory corpora. One binary replaces the usual search plus vector DB plus RAG glue."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's feed documents a build end-to-end.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan. Back tomorrow."
+  },
+  {
     "id": "2026-12-12",
     "date": "December 12, 2026",
     "title": "AI Pulse",
