@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-14",
+    "date": "December 14, 2026",
+    "title": "AI Pulse",
+    "subtitle": "GPT-6.3 Astra lands, Gemini 4 moves into third-party coding agents, and DeepSeek's harness tops GitHub",
+    "intro": "OpenAI shipped a new flagship, and Google put Gemini 4 inside other people's coding agents. On GitHub, the story is harnesses and plugins: DeepSeek's plugin-first agent harness sits at nearly 295k stars. Watch the tools that let you swap models and pool plans.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "A new flagship model, Gemini 4 outside Google's own tools, and two Google updates on the image side.",
+        "items": [
+          {
+            "title": "Introducing GPT‑6.3 Astra",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+            "source": "OpenAI",
+            "body": "OpenAI released GPT-6.3 Astra on December 11 and calls it the new flagship for your hardest work. It succeeds the GPT-6.2 Astra model that OpenAI's recent cryo-EM benchmark work with Ligo Biosciences used. The announcement summary is short, so check the post for benchmarks, pricing, and API availability before you swap it into anything."
+          },
+          {
+            "title": "Try your Google AI Ultra plan in eligible coding agents",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+            "source": "Google AI",
+            "body": "Your Google AI Ultra plan now works inside third-party coding agents. You can use Gemini 4 directly in participating tools: Amp Code, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. That means one subscription covers Gemini 4 in the agent you already use, not just in Google's own apps. If you already pay for Ultra, point one of these agents at it and compare."
+          },
+          {
+            "title": "New updates to SynthID Detector",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+            "source": "Google AI",
+            "body": "SynthID Detector now checks C2PA Content Credentials as well as Google's own watermark. Google also launched the Verify AI API. If you ship anything that ingests user images or media, you can now run provenance checks programmatically instead of through the detector UI. The two signals are different. SynthID looks for an embedded watermark, and C2PA reads signed metadata about where a file came from."
+          },
+          {
+            "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+            "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+            "source": "Google AI",
+            "body": "Google Search now generates and edits images with Nano Banana 3, which Google calls its best image model yet. Two things are new. You can edit step by step, changing one thing at a time without regenerating the whole image. You can also get outputs with transparent backgrounds, so assets drop straight into a design or a page. Both run inside Search, with no separate app."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent harnesses and plugin ecosystems dominate this week's GitHub momentum.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "294.5k",
+            "lang": "TypeScript",
+            "body": "DeepSeek Harness (dsh) is an agent harness built on one rule: everything is a plugin. Capabilities plug in rather than being baked into the core, which is why an ecosystem is forming around it. The topic tags show dsh-plugin repos, a desktop build (dataelement/dsh-desktop), and an Android port that runs on your phone and can remote-control your computer (ccch1mneyyy/dsh-Go). At almost 295k stars, it's the fastest-growing agent harness in the list. Read this one if you want to see how a plugin-first agent core is laid out."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "48.4k",
+            "lang": "Go",
+            "body": "Magpie pools every AI plan you pay for and exposes them to any agent. It covers Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code, and more. You can use the pooled plans from Claude Code, Codex, or Claude Desktop. When one plan hits its limit, the next one takes over automatically, so you stop getting cut off mid-session. It's for people who already pay for several subscriptions and are tired of juggling them by hand."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "23.7k",
+            "lang": "Rust",
+            "body": "Sculta is a 1.2 MB pure-Rust 3D modeling engine built for agents, pitched as an independent alternative to headless Blender. It does B-rep modeling, which is solid-geometry CAD rather than mesh sculpting. It ships with a CLI and an MCP server, so an agent can build and modify parts through tool calls. Its topics list 3MF and glTF, which covers 3D printing and web export. A single tiny binary is much easier to put in an agent sandbox than a full Blender install."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "27.2k",
+            "lang": "Rust",
+            "body": "Xerj is one Rust binary that indexes code, docs, logs, JSONL/CSV, and PDFs, then serves them to agents as an MCP server. It supports BM25 full-text, vector, and hybrid search, and it has an Elasticsearch-compatible API. The repo also covers agent memory and RAG, plus code search without grep. A Corpus Hub offers prebuilt reference memory corpora. It's a single-binary way to give a coding agent real retrieval over a repo and its logs."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's feed documented a build step by step.",
+        "items": []
+      }
+    ],
+    "closing": "Short day, big harness. Back tomorrow."
+  },
+  {
     "id": "2026-12-13",
     "date": "December 13, 2026",
     "title": "AI Pulse",
