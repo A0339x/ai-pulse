@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-15",
+    "date": "December 15, 2026",
+    "title": "AI Pulse",
+    "subtitle": "GPT-6.3 Astra lands, ChatGPT takes over your Mac, and Rust eats the agent toolchain",
+    "intro": "OpenAI has a busy week. A new flagship model shipped Friday, and ChatGPT can now drive your Mac. On GitHub, the climbers are agent tooling: plan pooling, CAD and search engines exposed over MCP, and a skill for piecemeal Rust rewrites.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "A new flagship, a desktop-control agent, and more places to use your Gemini plan.",
+        "items": [
+          {
+            "title": "Introducing GPT-6.3 Astra",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+            "source": "OpenAI",
+            "body": "GPT-6.3 Astra is OpenAI's new flagship model, pitched at your hardest work. It went live December 11. The early read from the community is that it's strong at video creation and 3D modeling, and a Simon Willison post on that topic hit the front page of Hacker News over the weekend. OpenAI's announcement is short on detail in the material we have, so treat the specifics as unverified until you run your own evals. If your hardest prompts sit in creative generation or 3D work, that's where to point it first."
+          },
+          {
+            "title": "Meet Skydive",
+            "url": "https://openai.com/index/meet-skydive",
+            "source": "OpenAI",
+            "body": "Skydive lets ChatGPT see and operate your Mac in real time. You give it typed or voice instructions, then guide it while it works, so you stay in the loop instead of handing off a task and waiting. This moves ChatGPT from answering about your desktop to acting inside it. It's a Mac-only feature at launch, going by the announcement. The interesting part is the live steering model: you can redirect it mid-task rather than restarting the run."
+          },
+          {
+            "title": "Try your Google AI Ultra plan in eligible coding agents",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+            "source": "Google AI",
+            "body": "Your Google AI Ultra subscription now works with Gemini 4 inside third-party coding agents. The launch list is Amp Code, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi. You no longer need a separate API key and billing setup to run Gemini 4 in the agent you already use. Ultra stops being tied to Google's own surfaces and becomes a model allowance you carry between tools."
+          },
+          {
+            "title": "New updates to SynthID Detector",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+            "source": "Google AI",
+            "body": "SynthID Detector now checks C2PA Content Credentials alongside Google's own watermark. Google also launched the Verify AI API, so you can run provenance checks from code instead of through the web tool. That matters if you build anything that ingests user media and needs to flag AI-generated content. One detector now covers two provenance signals, and there's a programmatic endpoint for it."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent plumbing is winning: quota pooling, MCP-native tools, and incremental rewrites.",
+        "items": [
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "48.9k",
+            "lang": "Go",
+            "body": "Magpie pools every coding plan you pay for into one pool: Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more. You then use that pool from any agent, including Claude Code, Codex and Claude Desktop. When one plan hits its limit, the next one takes over. The idea is that you stop treating each subscription as its own silo and stop babysitting rate limits mid-session. It's for people who run several plans and hit a wall on one of them at the worst moment."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "27.0k",
+            "lang": "Rust",
+            "body": "Sculta is a 1.2 MB pure-Rust 3D modeling engine built for AI agents. It's pitched as an independent alternative to headless Blender. It does B-rep modeling and ships with both a CLI and an MCP server, so an agent can build and edit solid geometry through tool calls. The format list includes 3MF and glTF. If you want an agent to produce printable or renderable models without hauling in a full Blender install, this is a small dependency to start from."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "27.2k",
+            "lang": "Rust",
+            "body": "Xerj is a single Rust binary that works as a search engine and MCP server for agents. It indexes code, docs, logs, JSONL, CSV and PDFs, and serves BM25 full-text, vector and hybrid search from the same index. It exposes an Elasticsearch-compatible API and also covers agent memory and RAG use cases. The pitch is code search without grep. It also offers a Corpus Hub with reference memory corpora you can pull in. One binary replaces the usual stack of separate indexers and vector stores."
+          },
+          {
+            "title": "erkamyaman/rust-anything",
+            "url": "https://github.com/erkamyaman/rust-anything",
+            "source": "github.com",
+            "stars": "16.8k",
+            "lang": "Rust",
+            "body": "Rust-anything is an agent skill that rewrites your app in Rust piece by piece. Each step is checked against the original before the next one starts, so you never take a big-bang rewrite on faith. It works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift, and runs under Claude Code and Codex. The novel part is the verification loop at every step. That is what makes agent-driven migration of a real codebase something you could trust."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's list documented a build end-to-end.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan. Back tomorrow."
+  },
+  {
     "id": "2026-12-14",
     "date": "December 14, 2026",
     "title": "AI Pulse",
