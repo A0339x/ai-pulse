@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-16",
+    "date": "December 16, 2026",
+    "title": "AI Pulse",
+    "subtitle": "ChatGPT takes the wheel on your Mac, and Rust tools keep eating the agent stack",
+    "intro": "OpenAI put computer use straight into ChatGPT on macOS. Google tightened its provenance tooling. On GitHub, the climbers are agent plumbing: plan pooling, a tiny 3D engine, and a Rust migration helper. No source today documented a build well enough to include.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "One new way to hand your Mac to an agent, plus provenance tooling and a wider rollout.",
+        "items": [
+          {
+            "title": "Meet Skydive",
+            "url": "https://openai.com/index/meet-skydive",
+            "source": "OpenAI",
+            "body": "ChatGPT can now see and operate your Mac in real time. Skydive takes typed or voice instructions, and you can steer it while it works instead of waiting for a finished result. That makes it a live computer-use agent inside the ChatGPT app on your desktop, not a separate sandbox. OpenAI's announcement is short on detail, so permissions, supported apps and availability tiers are still unclear."
+          },
+          {
+            "title": "New updates to SynthID Detector",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+            "source": "Google AI",
+            "body": "SynthID Detector now checks C2PA Content Credentials as well as Google's own watermark. Google also launched the Verify AI API, so you can run provenance checks from code instead of the web tool. If you handle user-uploaded media, you can now check both signals in one place."
+          },
+          {
+            "title": "Playground is expanding to more countries and languages around the world.",
+            "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+            "source": "Google AI",
+            "body": "Google Playground now covers 30+ new countries and 40+ languages. Playground lets you build and share browser games without writing code, and that now works in far more locales than it did last week."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent plumbing is winning: quota pooling, lightweight tooling, and careful migration.",
+        "items": [
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "49.2k",
+            "lang": "Go",
+            "body": "Magpie pools every coding plan you pay for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more -- and exposes them to any agent, including Claude Code, Codex and Claude Desktop. When one plan runs out of quota, the next takes over. The idea is to treat subscriptions as one fungible pool instead of switching tools by hand mid-task. It's for people who juggle several subscriptions and keep hitting limits at bad moments."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "28.6k",
+            "lang": "Rust",
+            "body": "Sculta is a 1.2 MB pure-Rust 3D modeling engine built for agents, pitched as an independent alternative to headless Blender. It does B-rep modeling and ships a CLI and an MCP server, and its topics list 3MF and glTF. An agent can build and export real CAD-style geometry without hauling in a huge dependency. It's aimed at anyone wiring 3D generation into an agent loop or a print pipeline."
+          },
+          {
+            "title": "erkamyaman/rust-anything",
+            "url": "https://github.com/erkamyaman/rust-anything",
+            "source": "github.com",
+            "stars": "16.9k",
+            "lang": "Rust",
+            "body": "Rust-anything is an agent skill that rewrites your app in Rust piece by piece. It checks each piece against the original before moving on, so you don't get one giant unverifiable port. It lists TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift as supported sources, and it works with Claude Code and Codex. It's for anyone who has wanted to port a hot path or a whole service but didn't trust a one-shot rewrite."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "27.4k",
+            "lang": "Rust",
+            "body": "Xerj is one Rust binary that works as a search engine and MCP server for agents. It indexes code, docs, logs, JSONL, CSV and PDFs, and it supports BM25, vector and hybrid search. It also covers agent memory and RAG, and it exposes an Elasticsearch-compatible API. Corpus Hub serves reference memory corpora you can pull in. It's a single-binary way to give a coding agent real retrieval instead of grep."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing today documented a build end-to-end.",
+        "items": []
+      }
+    ],
+    "closing": "Back tomorrow with whatever ships next."
+  },
+  {
     "id": "2026-12-15",
     "date": "December 15, 2026",
     "title": "AI Pulse",
