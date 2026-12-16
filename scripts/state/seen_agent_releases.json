@@ -1,9 +1,9 @@
 {
   "Aider-AI/aider": "v0.86.0",
   "All-Hands-AI/OpenHands": "v1.54.0",
-  "Significant-Gravitas/AutoGPT": "autogpt-platform-beta-v0.12.3",
+  "Significant-Gravitas/AutoGPT": "autogpt-platform-beta-v0.12.4",
   "geekan/MetaGPT": "v0.8.1",
   "joaomdmoura/crewAI": "1.15.52",
-  "nousresearch/hermes-agent": "v1.0.4",
-  "openclaw/openclaw": "v2026.12.12"
+  "nousresearch/hermes-agent": "v1.0.5",
+  "openclaw/openclaw": "v2026.12.13"
 }
