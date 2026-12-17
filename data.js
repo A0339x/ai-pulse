@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-17",
+    "date": "December 17, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Gemini Titanium targets cyber defense, Mistral 5 lands, and DeepSeek Harness plugins take over GitHub",
+    "intro": "Security tooling is the thread today: Google ships a cyber-defense model and OpenAI publishes exploit research. On GitHub, the DeepSeek Harness plugin ecosystem is exploding, and agent skills for video keep climbing. Watch the Mistral 5 release and Perplexity's browser API if you build agents.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Security models, creative agents, and a new embedding model.",
+        "items": [
+          {
+            "title": "Advancing frontier cyber defense with Gemini Titanium",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+            "source": "Google AI",
+            "body": "Google put out Gemini Titanium, a model aimed at defensive security work. It is a new model line, not a tweak to an existing Gemini tier. The source material is thin on specifics, so check the post for benchmarks, access terms and which security workflows it targets. It lands the same week OpenAI published cyber research of its own, which makes frontier labs shipping dedicated security models a clear trend."
+          },
+          {
+            "title": "Introducing EmbeddingGemma for Biomedicine",
+            "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+            "source": "Google AI",
+            "body": "Google released EmbeddingGemma for Biomedicine, a domain-tuned version of its EmbeddingGemma embedding model. If you run RAG over clinical notes, papers or biomedical corpora, you now have a purpose-built embedder from Google instead of a general-purpose one. The feed gave no details on size, license or benchmarks, so check the post before swapping it into a retrieval stack."
+          },
+          {
+            "title": "A more helpful creative agent in Google Flow",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+            "source": "Google AI",
+            "body": "Google Flow now has a creative agent in preview. Flow is Google's AI filmmaking tool, and the agent sits inside it to help drive the creative process. The source gave only a title and a launch film, so details on what the agent can do and who gets preview access are in the post. Worth a look if you already make video in Flow."
+          },
+          {
+            "title": "Dynamic Weird Machine Programming",
+            "url": "https://openai.com/index/dynamic-weird-machine-programming",
+            "source": "OpenAI",
+            "body": "OpenAI used GPT-6 Cyber and a technique it calls dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Its finding is that some flaws may be more reliably exploitable than people assumed. A weird machine is the unintended computation an attacker can drive through a bug. The post is research rather than a product launch, but it shows what GPT-6 Cyber can do on real server software."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "DeepSeek Harness plugins dominate, with agent skills and Rust tooling close behind.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "296.6k",
+            "lang": "TypeScript",
+            "body": "DeepSeek Harness is an agent harness built on the idea that everything is a plugin. Core behavior, tools and integrations all load as plugins, which explains the pile of dsh-prefixed repos climbing alongside it: a desktop app, an Android client and free-model plugins. At nearly 300k stars it is the center of today's list. If you want an extensible coding agent you can reshape, this is the one to read."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "49.9k",
+            "lang": "Go",
+            "body": "Magpie pools every coding plan you pay for into one pool: Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more. You then use that pool from any agent, including Claude Code, Codex and Claude Desktop. When one plan hits its limit, the next takes over. It is for people who juggle several subscriptions and keep getting cut off mid-session."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "31.0k",
+            "lang": "Rust",
+            "body": "Sculta is a 3D modeling engine for agents in a 1.2 MB pure-Rust binary. It does B-rep modeling and exposes both a CLI and an MCP server, and it pitches itself as a lightweight alternative to headless Blender. If you want an agent to generate CAD-style geometry and export formats like 3MF and glTF without hauling in a huge dependency, this is the repo."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "27.6k",
+            "lang": "Rust",
+            "body": "Xerj is a single Rust binary that indexes code, docs, logs, JSONL, CSV and PDFs, then serves BM25, vector and hybrid search over them. It runs as an MCP server for agents and exposes an Elasticsearch-compatible API. It also covers agent memory and RAG, so one tool replaces grep, a vector store and a memory layer for local agent setups."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing today documents a build end-to-end.",
+        "items": []
+      }
+    ],
+    "closing": "Short day for builds, long day for plugins. See you tomorrow."
+  },
+  {
     "id": "2026-12-16",
     "date": "December 16, 2026",
     "title": "AI Pulse",
