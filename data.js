@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-18",
+    "date": "December 18, 2026",
+    "title": "AI Pulse",
+    "subtitle": "GPT-Live gets eyes, agent harnesses multiply, and DeepSeek's plugin ecosystem takes over GitHub",
+    "intro": "OpenAI ships full-duplex video for its realtime model, and two agent frameworks cut releases with mid-turn steering and local model downloads. On GitHub, the DeepSeek Harness plugin ecosystem dominates the climbers. The builds section is empty today: nothing in the source list documents a workflow end-to-end.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Realtime video from OpenAI, plus steerable agents and local models in two open-source releases.",
+        "items": [
+          {
+            "title": "Introducing GPT-Live-1.2 with full-duplex video",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2",
+            "source": "OpenAI",
+            "body": "GPT-Live-1.2 adds video to full-duplex conversation. The model sees what you share while it listens and talks, so you can interrupt it, point at something on screen, and get an answer in the same breath. It's live in ChatGPT and the OpenAI API today. Full-duplex means input and output streams run at the same time, with no turn-taking. That removes the wait-for-the-beep pattern from voice and screen-sharing apps. If you're building a realtime assistant that needs to watch a screen or camera feed, the API now handles that in one model."
+          },
+          {
+            "title": "openclaw v2026.12.15",
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.15",
+            "source": "openclaw (GitHub)",
+            "body": "OpenClaw now lets you steer an ACP agent mid-turn. Send a correction while it's working and it can act on it right away, if the agent supports steering. You can also download a local model from Settings -> Models using llmman or Ollama on the Gateway host. On iPhone, a new Side Chat lets you ask questions about a saved conversation without interrupting the agent's current work. The Control UI also explains why a reply failed instead of leaving you guessing."
+          },
+          {
+            "title": "Hermes Agent v1.0.7",
+            "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7",
+            "source": "Nous Research (GitHub)",
+            "body": "Hermes Agent v1.0.7 rolls up 148 PRs since v1.0.6 into one stable tag across every channel. That covers the desktop apps for macOS, Windows and Linux, the Microsoft Store app, the CLI, Docker and Hermes Cloud. It's a patch release, and the curated notes arrive with v1.1.0. The news is that all distribution channels now sit on the same build, so the desktop and cloud versions match the CLI."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "DeepSeek Harness has become its own ecosystem, and agent tooling gets lower-level.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "297.1k",
+            "lang": "TypeScript",
+            "body": "DeepSeek Harness (dsh) is an agent harness built on one rule: everything is a plugin. Tools, models and behaviors all load as plugins, so you swap or extend any layer without forking the core. At 297k stars it's now the center of a visible ecosystem. Community projects already include a desktop app, an Android client that can also drive your computer remotely, and plugins that add model providers. If you want a hackable coding-agent runtime that isn't tied to one vendor, this is the one gaining the most ground."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "50.2k",
+            "lang": "Go",
+            "body": "Magpie pools every AI plan you pay for and exposes them to any agent. Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and others sit behind one endpoint. Point Claude Code, Codex or Claude Desktop at it. When one plan hits its limit, the next takes over automatically. It's a failover layer for subscriptions rather than API keys, which is a gap most routers don't cover. Useful if you hit rate limits mid-task on a single plan."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "32.1k",
+            "lang": "Rust",
+            "body": "Sculta is a 1.2 MB pure-Rust 3D modeling engine built for agents. It does B-rep modeling (solid geometry defined by boundary surfaces, the CAD kind) through a CLI and an MCP server. It positions itself as an independent alternative to headless Blender. The small footprint means an agent can generate and edit CAD geometry without hauling in a huge dependency. It exports to formats like 3MF and glTF."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "27.7k",
+            "lang": "Rust",
+            "body": "Xerj is one Rust binary that indexes code, docs, logs, JSONL/CSV and PDFs, then serves BM25, vector and hybrid search over them. It runs as an MCP server for agents and exposes an Elasticsearch-compatible API. It also doubles as agent memory and a RAG backend. The pitch is code search without grep, with a single install in place of a search stack. A Corpus Hub offers prebuilt reference memory corpora you can pull in."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's source list documents a full workflow, so this section sits out.",
+        "items": []
+      }
+    ],
+    "closing": "Short day for builds, long day for harnesses."
+  },
+  {
     "id": "2026-12-17",
     "date": "December 17, 2026",
     "title": "AI Pulse",
