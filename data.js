@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-19",
+    "date": "December 19, 2026",
+    "title": "AI Pulse",
+    "subtitle": "GPT-Live gets eyes, Gemini Helium lands in agent tooling, and agent plumbing climbs GitHub",
+    "intro": "Voice models now watch while they listen, and OpenClaw already supports the new Gemini Helium. On GitHub, the momentum is in plumbing: pooling your agent subscriptions, giving agents a 3D engine, and giving them a search index. No build write-ups made the bar today.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Real-time video for voice, a biomedical embedding model, and an agent framework update.",
+        "items": [
+          {
+            "title": "Introducing GPT-Live-1.2 with full-duplex video",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2",
+            "source": "OpenAI",
+            "body": "GPT-Live-1.2 adds full-duplex video to ChatGPT and the OpenAI API. The model sees what you share while it listens and responds, in real time. You don't need to finish sharing before it reacts, and you can talk over it while it watches. Because it's in the API, you can build live screen-aware or camera-aware assistants on it, not just use it in the ChatGPT app."
+          },
+          {
+            "title": "Introducing EmbeddingGemma for Biomedicine",
+            "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+            "source": "Google AI",
+            "body": "Google released EmbeddingGemma for Biomedicine, a domain-tuned version of its EmbeddingGemma embedding model. If you build retrieval over medical or life-science text, there is now a Google embedding model aimed at that domain. The announcement post is thin on details, so check the model card for benchmarks and sizes before you swap it into a pipeline."
+          },
+          {
+            "title": "openclaw/openclaw v2026.12.16",
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.16",
+            "source": "GitHub",
+            "body": "OpenClaw 2026.12.16 lets you choose Gemini Helium, or use NemoChonk Nano and Flash, across supported providers. Scheduled agents now skip automatic retries when a failed or interrupted run reports it may already have made changes, so a retry won't repeat a half-finished edit. Long chats also keep your requests and match late results to the right tool calls when OpenClaw shortens the conversation."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent infrastructure is where the stars are going this week.",
+        "items": [
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "50.4k",
+            "lang": "Go",
+            "body": "Magpie pools every coding plan you pay for -- Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more -- and exposes them to any agent, including Claude Code and Codex. When one plan runs out of quota, the next one takes over. You stop babysitting limits and keep one agent session going across several subscriptions."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "32.9k",
+            "lang": "Rust",
+            "body": "Sculta is a 1.2 MB pure-Rust 3D modeling engine built for agents. It's pitched as an independent alternative to headless Blender. It does B-rep modeling and ships with a CLI and an MCP server, so an agent can build and export geometry (3MF, glTF) without a heavy Blender install. It's one small binary for CAD-style workflows driven by a model."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "27.6k",
+            "lang": "Rust",
+            "body": "Xerj is a single Rust binary that indexes code, docs, logs, JSONL/CSV and PDFs. It serves BM25 full-text, vector and hybrid search through an MCP server and an Elasticsearch-compatible API. It's aimed at agent memory, RAG and code search without grep. It also has a Corpus Hub with reference memory corpora you can pull in. One tool covers retrieval and memory, so you don't have to stitch together a vector DB and a search service."
+          },
+          {
+            "title": "lexmount/moli",
+            "url": "https://github.com/lexmount/moli",
+            "source": "github.com",
+            "stars": "25.3k",
+            "lang": "Rust",
+            "body": "Moli is a headless browser written in Rust and built for AI agents. It's designed to be lightweight and fast while staying compatible with real sites. The goal is to replace a full Chrome instance in agent browsing loops, which cuts startup cost and resource use when you run many browser sessions at once."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's feed documented a build end-to-end.",
+        "items": []
+      }
+    ],
+    "closing": "That's the pulse. See you tomorrow."
+  },
+  {
     "id": "2026-12-18",
     "date": "December 18, 2026",
     "title": "AI Pulse",
