@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-20",
+    "date": "December 20, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Video goes full-duplex, a Hermes mega-patch lands, and agents pool your subscriptions",
+    "intro": "Realtime and plumbing are the story today. OpenAI's live model can now watch while it listens, and the open-source agent tooling on GitHub is mostly about wiring more models, plans, and tools into the agents you already run. Watch the Etched post for what happens when models write their own hardware kernels.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Realtime video, a big agent patch, and models writing chip kernels.",
+        "items": [
+          {
+            "title": "Introducing GPT-Live-1.2 with full-duplex video",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2",
+            "source": "OpenAI",
+            "body": "GPT-Live-1.2 adds full-duplex video to ChatGPT and the OpenAI API. The model sees what you share while it listens and responds, all in real time. Full-duplex means it takes in your audio and video and talks back at the same moment, instead of waiting for you to finish a turn. You can now point a camera or share a screen and get live commentary as things happen. It's available in both ChatGPT and the API, so you can build on it today."
+          },
+          {
+            "title": "nousresearch/hermes-agent v1.0.8: Hermes Agent v1.0.8",
+            "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8",
+            "source": "GitHub (NousResearch)",
+            "body": "Hermes Agent v1.0.8 rolls up 416 PRs merged since v1.0.7. The patch covers the CLI, desktop apps, Microsoft Store, Docker, and Hermes Cloud. Desktop installers are live for macOS on Apple Silicon and for Windows (universal). The curated release notes are held for v1.1.0, so the specific features aren't spelled out yet. The scale of the patch and the new distribution channels are what stand out."
+          },
+          {
+            "title": "From better models to faster inference with Etched",
+            "url": "https://openai.com/index/faster-inference-with-etched",
+            "source": "OpenAI",
+            "body": "OpenAI models sped up inference on Etched chips by writing the kernel themselves. In 28 hours, they built and optimized a Kimi-K3 kernel that reached 97% of its estimated performance ceiling. That's a model doing low-level hardware optimization on a very short clock. Hand-tuned kernels for new silicon usually take far longer."
+          },
+          {
+            "title": "How we built Intelligent UI in ChatGPT",
+            "url": "https://openai.com/index/how-we-built-intelligent-ui",
+            "source": "OpenAI",
+            "body": "OpenAI published the architecture behind Intelligent UI in ChatGPT. It has four parts: a new response format, a server-side compiler, a client runtime, and platform-native renderers. The model emits structured output, the server compiles it, and each platform renders it natively. If you're building generative UI of your own, this is a reference design from a team running it at scale."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent tooling is getting more modular and cheaper to run.",
+        "items": [
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "50.7k",
+            "lang": "Go",
+            "body": "Magpie pools every coding plan you pay for into one pool. That includes Claude, ChatGPT, Copilot, GLM Coding Plan, and Kimi Code. You can then use the pool from any agent, such as Claude Code, Codex, or Claude Desktop. When one plan runs out of quota, the next one takes over. It's aimed at people who juggle several subscriptions and hit rate limits mid-task."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "33.8k",
+            "lang": "Rust",
+            "body": "Sculta is a 1.2 MB pure-Rust 3D modeling engine built for agents. It's pitched as an independent alternative to headless Blender. It does B-rep modeling and ships with a CLI and an MCP server. An agent can build and export 3D geometry (the topics list 3MF and glTF) without hauling in a full Blender install. It's for anyone wiring CAD or 3D generation into an agent loop."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "27.9k",
+            "lang": "Rust",
+            "body": "Xerj is a single Rust binary that works as a search engine and MCP server for agents. It indexes code, docs, logs, JSONL, CSV, and PDFs. It offers BM25 full-text, vector, and hybrid search, and it exposes an Elasticsearch-compatible API. It also covers agent memory and RAG, and it ships a Corpus Hub of reference memory corpora. The pitch is code search without grep, in one binary."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "18.1k",
+            "lang": "Python",
+            "body": "Ffmpeg-skill is a local video editor for coding agents. It has 41 FFmpeg tools with a machine-readable contract, plus an MCP server. It works with Claude Code, Cursor, and Codex. The tools cover cuts, captions, reframing, loudness, and platform exports. Everything runs locally, with no cloud and no API keys."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's feed documented a build end-to-end, so there's no standout.",
+        "items": []
+      }
+    ],
+    "closing": "Back tomorrow with whatever ships next."
+  },
+  {
     "id": "2026-12-19",
     "date": "December 19, 2026",
     "title": "AI Pulse",
