@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-21",
+    "date": "December 21, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Live video in the API, code graphs for agents, and 3D modeling without Blender",
+    "intro": "Today's theme is giving agents better hands and eyes: live video input, a queryable map of your codebase, and local tools for CAD and video editing. Also check your installs: JFrog research on Hacker News reports 4k malicious agent skills on skills.sh delivering a Windows infostealer.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Live video, cheaper code search, and a new OpenAI access program.",
+        "items": [
+          {
+            "title": "Introducing GPT-Live-1.2 with full-duplex video",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2",
+            "source": "OpenAI",
+            "body": "Full-duplex video is now in ChatGPT and the OpenAI API, as of Friday. GPT-Live-1.2 watches what you share while it listens and talks back in real time. Full-duplex means input and output run at the same time, so the model doesn't wait for your turn to end before it responds. For builders, the API access is the part that matters. It opens up things like a pair debugger that watches your screen, a repair guide that follows your camera, or a tutor that reacts while you're still working the problem."
+          },
+          {
+            "title": "Cut AI coding agent token costs with code graphs on Spanner",
+            "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+            "source": "Google Cloud",
+            "body": "Your coding agent can now query a code graph instead of grepping the same files over and over. SpannerCG is an open-source indexer and MCP tool that maps symbols, call paths, and cross-repo dependencies into a Spanner database. It plugs into Claude Code, Codex, and Antigravity, and syncs from CI so the whole team shares one graph. Google's internal A/B tests show up to 50% fewer tokens and up to 65% fewer tool calls. Those are best cases, and savings vary by codebase, language, and agent. The catch: you need a Spanner instance on GCP."
+          },
+          {
+            "title": "Introducing OpenAI Voyager",
+            "url": "https://openai.com/index/voyager",
+            "source": "OpenAI",
+            "body": "A new program opens today that gives companies and researchers access to what OpenAI calls the next major leaps in AI capabilities. The stated target is longstanding problems and previously impossible results. This is an access program, not a model or API you can call from the announcement summary alone. That summary names no models, pricing, or entry criteria. It's worth watching because it suggests some new capabilities may reach selected partners through a separate door. It's also pulling a big discussion on Hacker News, with 341 comments."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agents are getting purpose-built local tools.",
+        "items": [
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "35.1k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine built for agents to drive, in 1.2 MB of pure Rust. It pitches itself as an independent alternative to headless Blender, with B-rep modeling, a CLI, and an MCP server. B-rep means solids are defined by exact faces and edges, not just triangle meshes, which is what you want for real CAD parts. The idea worth noting is the size and the interface: your agent gets a small, scriptable geometry kernel instead of puppeting a huge desktop app. Good fit if you're generating printable parts or 3D assets from prompts."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "28.0k",
+            "lang": "Rust",
+            "body": "One Rust binary that indexes code, docs, logs, JSONL, CSV, and PDFs, then serves BM25, vector, and hybrid search over all of it. It ships as an MCP server, so your agent can use it for code search, memory, and RAG without stitching together separate services. It also speaks an Elasticsearch-compatible API, so existing clients have a path in. The project's Corpus Hub offers hundreds of reference memory corpora. This is for builders who want local retrieval without running a search cluster plus a vector database."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "18.4k",
+            "lang": "Python",
+            "body": "A local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server. It works with Claude Code, Cursor, and Codex, and covers cuts, captions, reframing, loudness, and platform exports. No cloud and no API keys. The useful part is the contract. Your agent calls defined operations instead of guessing at filter flags and hoping the command runs. If you clip demos, caption talks, or resize the same footage for several platforms, this turns that chore into a prompt."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "51.0k",
+            "lang": "Go",
+            "body": "Pools the AI plans you already pay for, including Claude, ChatGPT, Copilot, GLM Coding Plan, and Kimi Code, and makes them usable from any agent. When one plan runs out, the next takes over. That means you can keep your preferred harness and swap the quota underneath it, so a rate limit doesn't end your session. One risk to weigh: routing a consumer subscription through third-party tools can break a provider's terms and could get an account restricted. It also handles your logins, so read the code before trusting it."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "No build made the cut today: nothing had a confirmed end-to-end workflow with enough detail to reproduce.",
+        "items": []
+      }
+    ],
+    "closing": "Read the skill before you install the skill."
+  },
+  {
     "id": "2026-12-20",
     "date": "December 20, 2026",
     "title": "AI Pulse",
