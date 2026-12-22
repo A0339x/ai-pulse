@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-22",
+    "date": "December 22, 2026",
+    "title": "AI Pulse",
+    "subtitle": "A cyber model, smarter agent approvals, and tools that give agents real hands",
+    "intro": "Agent tooling is the story today. OpenClaw's new approval controls are worth a look if you let other people into your sessions, and on GitHub, agents are picking up local tools for 3D modeling, video editing and search.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "A security model in early access and two agent platform releases.",
+        "items": [
+          {
+            "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+            "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+            "source": "OpenAI",
+            "body": "There's a new model built for vulnerability research and binary reverse engineering. It's called GPT-6.2 Cyber, and it's OpenAI's newest cybersecurity model. This isn't an open rollout: early access runs through Daybreak Red. If your work is taking apart binaries or hunting bugs, this is the one to track."
+          },
+          {
+            "title": "openclaw 2026.12.18",
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18",
+            "source": "OpenClaw",
+            "body": "Session creators can now approve a guest's tool call once, allow that tool for the rest of the session, or save the permission into a role. That gives you finer control when you share a session. OpenClaw can also look at past automation runs and suggest a script or clearer instructions for the next one. On the memory side, switching to Knowledge lets you import saved memories for all agents at once, or pull LanceDB memories into a single agent."
+          },
+          {
+            "title": "OpenHands v1.58.0",
+            "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0",
+            "source": "OpenHands",
+            "body": "You can now follow up on service account conversations using All Hands Mode. The other visible additions are in factories: factory tables render metric cards, and time series metric card reads get drawn. A practical update if you already run OpenHands for automated work and want to see what it's doing."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agents are getting local tools for 3D, video, search and model access.",
+        "items": [
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "★ 35.9k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine made for agents, in 1.2 MB of pure Rust. It pitches itself as an independent alternative to running Blender headless, with B-rep modeling (solids defined by their exact surfaces), a CLI and an MCP server. The idea worth stealing: give the agent a small, purpose-built tool instead of making it script a giant desktop app. Good fit if you're generating parts or 3D assets from code."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "★ 28.0k",
+            "lang": "Rust",
+            "body": "One Rust binary that indexes code, docs, logs, JSONL, CSV and PDFs, then serves BM25, vector and hybrid search over all of it. It runs as an MCP server, so your agent can use it for code search, memory and RAG. It also exposes an Elasticsearch-compatible API, and its Corpus Hub offers ready-made reference corpora. For builders who'd rather run one thing than wire up several."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "★ 18.5k",
+            "lang": "Python",
+            "body": "A local video editor for coding agents. It wraps FFmpeg into 41 tools with a machine-readable contract and an MCP server, so Claude Code, Cursor or Codex can cut, caption, reframe, fix loudness and export for specific platforms. No cloud and no API keys for the editing itself. The contract is the useful part: the agent gets defined operations instead of guessing at FFmpeg flags."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "★ 51.3k",
+            "lang": "Go",
+            "body": "Pools the AI plans you already pay for, including Claude, ChatGPT, Copilot and Kimi Code, and lets you use them from any agent. When one plan runs out of quota, the next takes over. Handy if you keep hitting limits mid-task. Check each provider's terms first, since using a subscription outside its official client may break them and put your account at risk."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "No picks today: the source posts came with no body text, so none could be confirmed to document a full workflow.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan -- see you tomorrow."
+  },
+  {
     "id": "2026-12-21",
     "date": "December 21, 2026",
     "title": "AI Pulse",
