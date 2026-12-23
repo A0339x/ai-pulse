@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-23",
+    "date": "December 23, 2026",
+    "title": "AI Pulse",
+    "subtitle": "OpenAI goes after security and finance, and agents get better hands on GitHub",
+    "intro": "Today leans toward specialized tools: a security model, a finance upgrade, and an agent that watches other agents. On GitHub, the thing to watch is software built for agents to drive directly, from 3D modeling to video editing.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Security and domain-specific upgrades lead the day.",
+        "items": [
+          {
+            "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+            "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+            "source": "OpenAI",
+            "body": "A new security model is here, built for vulnerability research and binary reverse engineering. That second part is the one to watch: it targets work where you have the compiled program and not the source. OpenAI calls GPT-6.2 Cyber its newest cybersecurity model. You can't assume open access. Early access runs through Daybreak Red, so if you do security research, that's the door."
+          },
+          {
+            "title": "Bringing real-time security oversight to AI agents",
+            "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "source": "DeepMind",
+            "body": "An agent whose job is security oversight of other agents now has a public early assessment. Google DeepMind describes it as built in, and the focus is real-time oversight, not only review after the fact. This is a research readout, not a product you can turn on from what's been shared. Worth a read if you run agents with real permissions and are working out how to watch them."
+          },
+          {
+            "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+            "url": "https://openai.com/index/chatgpt-financial-services-updates",
+            "source": "OpenAI",
+            "body": "ChatGPT for Financial Services now runs GPT-6.3 Astra. OpenAI says you get stronger financial reasoning and better financial search, plus company screening tools and expanded financial data. The screening tools and data are the practical part: more of the research loop can happen in one place. If you build finance tooling, check how much of your feature list this now covers."
+          },
+          {
+            "title": "AutoGPT Platform v0.12.11",
+            "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.11",
+            "source": "AutoGPT",
+            "body": "Stopping a reply now works properly. A stopped reply stays stopped after you reload, a chat keeps working if you stop it while a tool is running, and a quick follow-up message can't jump ahead of the one you sent first. On Home, your draft also stays editable when you have no plan or no usage left. Only sending is paused. Small release, but these are the bugs that make an agent chat feel broken."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent-native tools are pulling stars: a plugin harness, 3D modeling, search, and video editing.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "★ 299.2k",
+            "lang": "TypeScript",
+            "body": "DeepSeek's agent harness is built on one idea: everything is a plugin. Instead of a fixed agent with a few extension points, the pitch is that the pieces themselves are swappable. A desktop client from a separate org is already climbing too, which hints at an ecosystem forming around it. Look here if you keep forking agent tools just to change one behavior."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "★ 36.7k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine made for agents, in 1.2 MB of pure Rust. It does B-rep modeling (solids defined by their faces and edges, the way CAD does it) and exposes it through a CLI and an MCP server. It pitches itself as an independent alternative to running headless Blender. For anyone who wants an agent to generate parts or 3D assets without hauling a full 3D suite into the pipeline."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "★ 28.0k",
+            "lang": "Rust",
+            "body": "One Rust binary that gives agents search over code, docs, logs, JSONL, CSV, and PDFs. It does BM25 full-text, vector, and hybrid search, and doubles as agent memory and a RAG backend through MCP. The useful twist is an Elasticsearch-compatible API, so existing clients may work without a rewrite. For builders who are tired of stitching a search engine, a vector store, and a memory layer together."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "★ 18.6k",
+            "lang": "Python",
+            "body": "Your coding agent can now edit video locally. This packages 41 FFmpeg tools with a machine-readable contract and an MCP server for Claude Code, Cursor, and Codex. It covers cuts, captions, reframing, loudness, and platform exports. No cloud and no API keys. The contract is the point: the agent calls defined tools instead of guessing at FFmpeg flags. Good fit for anyone automating clips or demo videos."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing made the cut: the source posts didn't include a documented, repeatable AI build workflow.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan, see you tomorrow."
+  },
+  {
     "id": "2026-12-22",
     "date": "December 22, 2026",
     "title": "AI Pulse",
