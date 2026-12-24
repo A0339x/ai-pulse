@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-24",
+    "date": "December 24, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Hermes does directable video, DeepMind watches the agents, and agent tooling piles up on GitHub",
+    "intro": "Christmas Eve still has real releases. Start with Hermes Agent v1.1.0, which adds video you can direct and a beta plugin SDK. On GitHub, the pull is toward tools that give agents better hands: 3D modeling, search and video editing.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Directable video, a finance upgrade and a closer eye on agents.",
+        "items": [
+          {
+            "title": "Hermes Agent v1.1.0 — The Marquee Release",
+            "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0",
+            "source": "Nous Research",
+            "body": "You can now direct video in Hermes and pick the people and objects that star in it. That's the headline of v1.1.0. The other big piece for builders is the first beta of a real Python SDK for plugins, so you can start extending the agent in code. It's beta, so expect the interface to move. The release is also huge: the project counts about 2,250 merged PRs and 810 closed issues since v1.0.0. Read the notes before you upgrade anything you depend on."
+          },
+          {
+            "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+            "url": "https://openai.com/index/chatgpt-financial-services-updates",
+            "source": "OpenAI",
+            "body": "ChatGPT for Financial Services now runs GPT-6.3 Astra. OpenAI says you get stronger financial reasoning and better financial search. It also adds company screening tools and more financial data. The screening and data pieces matter most if you do research work, since they cut down on stitching outside sources into your prompts. This is aimed at finance teams, not general ChatGPT use."
+          },
+          {
+            "title": "Bringing real-time security oversight to AI agents",
+            "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "source": "DeepMind",
+            "body": "Google DeepMind published an early assessment of a security oversight agent that's built in and works in real time. The idea is an agent whose job is watching other agents for security problems while they run, instead of you reviewing logs after the damage. Treat it as an early read, not a finished product you can bolt onto your own stack. Worth a look if you let agents touch code, credentials or production systems."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agents are getting better tools for quotas, CAD, search and video.",
+        "items": [
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "★ 51.9k",
+            "lang": "Go",
+            "body": "Pools the AI plans you already pay for, including Claude, ChatGPT, Copilot, GLM Coding Plan and Kimi Code, and lets you use them from whatever agent you like, such as Claude Code or Codex. When one plan hits its limit, the next one takes over. The win is that a long coding session doesn't die on a quota wall. It's for anyone juggling several subscriptions. Check each provider's terms first, since routing a plan into another client may not be allowed."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "★ 37.4k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine built for agents, in 1.2 MB of pure Rust. It pitches itself as an independent alternative to running Blender headless. You get B-rep modeling, a CLI and an MCP server, so an agent can build real geometry through tool calls without driving a giant desktop app. The small footprint is the interesting part: it's easy to drop into a sandbox or a pipeline. For builders doing CAD, 3D printing or generated assets."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "★ 28.0k",
+            "lang": "Rust",
+            "body": "One Rust binary that indexes code, docs, logs, JSONL, CSV and PDFs, then serves full-text, vector and hybrid search over all of it. It ships as an MCP server, covers code search, agent memory and RAG, and exposes an Elasticsearch-compatible API. The appeal is replacing a pile of separate services with one process your agent can query. For anyone building local retrieval who doesn't want to run a search cluster."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "★ 18.7k",
+            "lang": "Python",
+            "body": "A local video editor for coding agents. It wraps FFmpeg in 41 tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Your agent can cut, caption, reframe, fix loudness and export for different platforms. No cloud and no API keys. The contract is the useful idea: the agent calls defined operations instead of guessing at FFmpeg flags. For anyone who processes clips in bulk."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "No picks today: the posts came with no body text and page fetches were blocked, so none could be checked for a real end-to-end workflow.",
+        "items": []
+      }
+    ],
+    "closing": "Happy holidays, and go build something small."
+  },
+  {
     "id": "2026-12-23",
     "date": "December 23, 2026",
     "title": "AI Pulse",
