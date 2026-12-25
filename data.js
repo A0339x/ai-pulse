@@ -3,6 +3,75 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-25",
+    "date": "December 25, 2026",
+    "title": "AI Pulse",
+    "subtitle": "GLM 5.4 lands on Vercel, LFM3 gets faster on-device, and agents get CAD and video tools",
+    "intro": "A holiday mix of fresh releases and a few from earlier in the week. Start with GLM 5.4 if you want another long-context coding model in your agent. On GitHub, the thing to watch is tooling that lets agents do real work locally: 3D modeling, search and video edits.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "A new model option, faster local inference and tighter agent approvals.",
+        "items": [
+          {
+            "title": "GLM 5.4 from Z.ai is now available on Vercel Token Pass",
+            "url": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
+            "source": "Vercel",
+            "body": "You can now run GLM 5.4, Z.ai's flagship coding and agent model, as zai/glm-5.4 in any coding agent or app connected to Vercel AI Gateway. It takes text and images, returns text, and has a 1M token context window with up to 128K output tokens on Z.ai's API. You get tool calling, structured output, context caching and three reasoning effort levels: low, high and max. Reasoning is always on. Both Token Pass plans include it. To connect, run vercel ai-gateway setup."
+          },
+          {
+            "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+            "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+            "source": "Hugging Face",
+            "body": "LFM3 gets DFlash2 drafters, with a claimed speedup of up to 4.5x on laptops and phones. A drafter is a small helper model that proposes tokens for the main model to check, so you wait less for the same output. If you run LFM3 locally, this is the upgrade to benchmark. Treat 4.5x as the ceiling, not the typical case, until you measure it on your own hardware and prompts. Posted December 21."
+          },
+          {
+            "title": "AutoGPT Platform v0.12.22",
+            "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.22",
+            "source": "AutoGPT",
+            "body": "Approval settings now hold up mid-run. A run that paused for review keeps the \"ask me first\" setting it started with, so switching it off later no longer lets the rest of that run proceed without asking. Switching it on does apply when the run continues. Teams also get two useful changes: a workflow nested inside another now follows the team's setting, and anyone allowed to run a team workflow can now run and schedule its older versions."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agents are getting their own native tools.",
+        "items": [
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "38.2k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine built for agents instead of humans clicking around. It is pure Rust, weighs 1.2 MB, and pitches itself as an independent alternative to headless Blender. You get B-rep modeling (solids defined by exact surfaces, the way CAD does it) through a CLI and an MCP server. Its topics include 3MF and glTF. Worth a look if you want an agent to produce parts or assets without hauling a full 3D suite into your pipeline."
+          },
+          {
+            "title": "xerj-org/xerj",
+            "url": "https://github.com/xerj-org/xerj",
+            "source": "github.com",
+            "stars": "28.0k",
+            "lang": "Rust",
+            "body": "One Rust binary that gives your agent search over code, docs, logs, JSONL, CSV and PDFs. It does BM25 full-text, vector and hybrid search, and doubles as agent memory and a RAG backend. It serves this through an MCP server and an Elasticsearch-compatible API, so existing clients have a path in. There is also a Corpus Hub with hundreds of ready-made reference corpora. Good fit if your agent burns turns on grep or you are juggling separate search and memory services."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "18.7k",
+            "lang": "Rust",
+            "body": "Tell your agent what should change in a video, and one call does it with FFmpeg on your machine. The useful part: it checks the output file afterward instead of assuming the command worked. It covers captions, vertical crops, cutting pauses and loudness. It works with Claude Code, Cursor and Codex, with no cloud and no API keys. Built for anyone who ships clips and is tired of debugging filter graphs by hand."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing made the cut today: the source posts came without enough detail to confirm a repeatable, end-to-end build.",
+        "items": []
+      }
+    ],
+    "closing": "Happy holidays -- go build something small."
+  },
+  {
     "id": "2026-12-24",
     "date": "December 24, 2026",
     "title": "AI Pulse",
