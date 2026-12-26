@@ -3,6 +3,77 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-26",
+    "date": "December 26, 2026",
+    "title": "AI Pulse",
+    "subtitle": "A cheap Kimi lands, Otto reaches more of your disk, and agents get better tools",
+    "intro": "Quiet holiday stretch for launches. The one to check is Kimi K3.2 Flash if you run high-volume jobs and watch your token bill. On GitHub, the interesting work is in tools that give agents something concrete to do: build 3D models, cut video, port code to Rust.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Two fresh ones: a cheaper model and a more useful local agent.",
+        "items": [
+          {
+            "title": "Kimi K3.2 Flash now available on AI Gateway",
+            "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "Moonshot's first Flash model is now on Vercel's AI Gateway. It's a smaller Kimi K3 family model built for speed and cost, with a 1M-token context window and a per-token price 85%+ below K3.1 Pro. The pitch is strong coding, reasoning and agent work for high-volume or latency-sensitive jobs: document processing, extraction, classification, real-time assistants. Moonshot still points you to K3.1 Pro for the hardest tasks. So the move is routing: send the bulk work to Flash and keep Pro for the stuff that actually needs it."
+          },
+          {
+            "title": "AutoGPT Platform v0.12.24",
+            "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.24",
+            "source": "AutoGPT",
+            "body": "One Otto chat can now work across up to four folders on your own computer, if you have the Local PC preview turned on. Pick them when you start the chat, then add or remove extras from the folder badge later. That helps when a task spans, say, an app repo and a separate docs folder. Two limits: the first folder stays put, and you can't move files between folders yet. Also new: deleting a chat now deletes its saved session file too, so grab anything you need before you clear it."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent tooling with real jobs to do.",
+        "items": [
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "52.5k",
+            "lang": "Go",
+            "body": "Pools the AI plans you already pay for (Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more) and makes them usable from whichever agent you like, including Claude Code and Codex. When one plan runs out, the next takes over. The useful idea is failover at the subscription level, so a rate limit doesn't kill your session halfway through a refactor. It's for people juggling several plans. Check each provider's terms first, since using a plan outside its own app may not be allowed and could put the account at risk."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "39.3k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine made for agents, pitched as an independent alternative to running Blender headless. It's pure Rust, 1.2 MB, does B-rep modeling (solids defined by their surfaces and edges, the CAD way), and ships with both a CLI and an MCP server. The interesting bet is that agents don't need a giant GUI app wrapped in scripts. They need a small engine they can call directly. Worth a look if you generate printable parts or 3D assets from code, especially inside containers where a full Blender install is a pain."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "18.8k",
+            "lang": "Rust",
+            "body": "Video editing as an agent skill. You say what should change, one call makes the edit with FFmpeg on your machine, then checks the output file. It handles captions, vertical crops, cutting pauses and loudness, and works with Claude Code, Cursor and Codex. No cloud and no API keys for the editing itself. The check step is the part to steal: agents are happy to report success on a broken render, so verifying the file closes a real gap. Good fit if you batch-process clips, demos or podcast video."
+          },
+          {
+            "title": "erkamyaman/rust-anything",
+            "url": "https://github.com/erkamyaman/rust-anything",
+            "source": "github.com",
+            "stars": "18.5k",
+            "lang": "Rust",
+            "body": "Rewrites your app in Rust piece by piece, checking each step against the original. It covers TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift. The idea that matters is the incremental loop: instead of asking an agent for one giant port and hoping, you keep the old code as the reference and prove each piece behaves before moving on. It ships as an agent skill with a CLI. For anyone with a slow hot path or a service they've wanted to port but didn't trust an agent to do in one shot."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "No picks today: the posts came through without body text, so none could be checked for a full, repeatable workflow.",
+        "items": []
+      }
+    ],
+    "closing": "Enjoy the slow week and go build something small."
+  },
+  {
     "id": "2026-12-25",
     "date": "December 25, 2026",
     "title": "AI Pulse",
