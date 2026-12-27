@@ -3,6 +3,75 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-27",
+    "date": "December 27, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Agent frameworks ship plumbing, and GitHub hands agents CAD and video tools",
+    "intro": "The freshest releases are in agent tooling: CrewAI swaps in its own MCP client and AutoGPT adds a stack of business app blocks. On GitHub, look at the tools that let agents do real file work and check it, from 3D modeling to video edits.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Agents get more connectors, and small models get a speed bump.",
+        "items": [
+          {
+            "title": "crewAI 1.15.55",
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.55",
+            "source": "CrewAI",
+            "body": "Agents can now run semantic search over Excel files with the new XLSXSearchTool. Older tool results get sent as outlines that the agent can reread when it needs them, which is the one to watch if long runs are bloating your context. Agents can also read the files of an always-on skill, and reasoning_effort now works for GPT-6 Luna when it uses tools. Under the hood, CrewAI replaced the MCP SDK with its own client and exports spans with its own OTLP encoder. If you depend on MCP servers or tracing, test both before you upgrade production."
+          },
+          {
+            "title": "AutoGPT Platform v0.12.26",
+            "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.26",
+            "source": "AutoGPT",
+            "body": "Your agents can now work inside more of the software a small business runs on. Outlook gets 15 mail and calendar blocks covering work, school and personal accounts. Xero blocks find, create and email invoices, and look up bills, contacts and payments. Square blocks handle customers, items, payments, sales summaries and invoices, with a sensible limit: no block charges a card or refunds a payment. Jobber joins the list too. Each block works wherever its connection is set up, and Otto can use them."
+          },
+          {
+            "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+            "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+            "source": "Hugging Face",
+            "body": "LFM3 has new DFlash2 drafters aimed at on-device inference, with a claimed speedup of up to 4.5x on laptops and phones. A drafter proposes tokens ahead of the main model, which then checks them. The 4.5x is a ceiling, so expect your gain to depend on hardware and workload. Posted December 21, and worth a benchmark if you run local models where latency hurts."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "The good stuff gives agents real tools and a way to check their work.",
+        "items": [
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "40.2k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine built for agents, written in pure Rust and only 1.2 MB. It pitches itself as an independent alternative to running Blender headless. You get B-rep modeling (solids defined by their surfaces and edges, the way CAD does it) through a CLI and an MCP server. The interesting idea is size and focus: an agent can generate geometry without dragging a full desktop 3D suite into its sandbox. For anyone building text-to-part, 3D printing or asset pipelines. Topics list 3MF and glTF."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "18.9k",
+            "lang": "Rust",
+            "body": "Video editing as an agent skill. You say what should change, one call makes the edit with FFmpeg on your machine, then checks the output file. It covers captions, vertical reframing, cutting pauses and loudness. It works with Claude Code, Cursor and Codex, with no cloud and no API keys. The check step is the part that matters. Agents writing raw FFmpeg commands can easily produce a broken file and call it done. For builders who cut demos or clips and want it scripted."
+          },
+          {
+            "title": "erkamyaman/rust-anything",
+            "url": "https://github.com/erkamyaman/rust-anything",
+            "source": "github.com",
+            "stars": "18.5k",
+            "lang": "Rust",
+            "body": "Rewrite an app in Rust piece by piece, with each step checked against the original. It works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift. The idea worth stealing is the workflow: instead of asking an agent for one giant port and hoping, you migrate in small slices and compare behavior as you go. That pattern applies to any agent-driven migration. For people with a slow hot path or a service they want to move without a blind rewrite."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing today documented a build well enough to repeat.",
+        "items": []
+      }
+    ],
+    "closing": "Short list today -- go build something."
+  },
+  {
     "id": "2026-12-26",
     "date": "December 26, 2026",
     "title": "AI Pulse",
