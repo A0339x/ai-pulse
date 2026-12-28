@@ -3,6 +3,81 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-28",
+    "date": "December 28, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Cheaper models, smarter routing, and agents that check their own work",
+    "intro": "Today is about spending less per call: a router that picks the model for you and a fast new Kimi with a 1M window. Security heads-up: Mistral is asking Vibe sandbox users to rotate credentials after a breach, and HN's top thread alleges a trojan in Claude Desktop, which we only have as a headline linking to a tweet and haven't verified.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Routing and cheap long-context models lead.",
+        "items": [
+          {
+            "title": "Auto Routing is now available on AI Gateway",
+            "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "AI Gateway can now pick the model for each request, in public beta. A decision model called vercel/decision rates every request across four difficulty tiers, then routes it within a curated, benchmark-scored lineup that updates as labs ship. The useful detail: it preserves warm prompt caches, so switching models doesn't quietly cost you cache misses. Every routing decision gets logged, so you can track spend and quality and see why a request went where it did. If you've been hand-rolling a cheap-model-first fallback chain, this is that job as a setting."
+          },
+          {
+            "title": "Kimi K3.2 Flash now available on AI Gateway",
+            "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "Moonshot now has a Flash model. K3.2 Flash is a smaller member of the Kimi K3 family with a 1M-token context window, priced more than 85% below K3.1 Pro per token. It's aimed at high-volume, latency-sensitive work like document processing, extraction, classification and real-time assistants. Moonshot reports strong coding, reasoning and agentic performance for the price, but still recommends K3.1 Pro for the hardest tasks. The pitch is simple: long context is now cheap enough to use on bulk jobs."
+          },
+          {
+            "title": "GLM 5.4 from Z.ai is now available on Vercel Token Pass",
+            "url": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
+            "source": "Vercel",
+            "body": "Z.ai's flagship coding and agent model is now included in both Token Pass plans, under the ID zai/glm-5.4. It takes text and images, returns text, and offers a 1M-token context window with up to 128K output tokens on Z.ai's API. You get tool calling, structured output and context caching. Reasoning is always on, with low, high and max effort levels. It works in any coding agent or app connected to AI Gateway, so trying it in your existing setup is a model swap."
+          },
+          {
+            "title": "crewAI 1.15.56",
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.56",
+            "source": "CrewAI",
+            "body": "You can now give individual models their own settings inside the LLM object, and attach model notes to LLM list items. The fixes matter more if you run this in production. Schema-to-model creation is hardened against untrusted schemas. SeleniumScrapingTool now sends cookies only to its own site, which closes an obvious leak path. Planned chat turns keep their tool results and can use earlier ones. Deployment checks also stop replacing NumPy and other libraries in your project. If your agents scrape the web or accept outside schemas, take this update."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agents are getting real tools for CAD, video and code migration.",
+        "items": [
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "41.2k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine built for agents, pitched as an independent alternative to running Blender headless. It's pure Rust at 1.2 MB, does B-rep modeling (solids defined by their surfaces and edges, the way CAD tools work, not just triangle meshes), and exposes both a CLI and an MCP server. The interesting idea is shrinking the whole 3D toolchain to something you can drop into an agent's sandbox. Its topics list glTF and 3MF, so it's worth watching if you generate printable parts or web assets."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "19.0k",
+            "lang": "Rust",
+            "body": "Video editing for coding agents. You say what should change, one call makes the edit with FFmpeg on your machine, then checks the output file. It covers captions, vertical reframing, cutting pauses and loudness. No cloud, no API keys. It works with Claude Code, Cursor and Codex. The check step is the part worth copying: agents often write an FFmpeg command that runs cleanly and produces the wrong video. Good fit if you cut demo clips or social posts and would rather not memorize filter graphs."
+          },
+          {
+            "title": "erkamyaman/rust-anything",
+            "url": "https://github.com/erkamyaman/rust-anything",
+            "source": "github.com",
+            "stars": "18.6k",
+            "lang": "Rust",
+            "body": "A way to rewrite an app in Rust piece by piece, checking each step against the original. It lists support for TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift, and it's tagged for Claude Code and Codex. The idea that matters is the verification loop. Big-bang agent rewrites tend to drift, and you find out late. Porting in small slices with the old code as the reference keeps the agent honest. For anyone with a hot path or a slow CLI they've been meaning to port."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing today documented a build end to end, so we're leaving this one empty.",
+        "items": []
+      }
+    ],
+    "closing": "Route cheap, verify everything, see you tomorrow."
+  },
+  {
     "id": "2026-12-27",
     "date": "December 27, 2026",
     "title": "AI Pulse",
