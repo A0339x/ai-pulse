@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-29",
+    "date": "December 29, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Vercel cuts model busywork and agents get better hands",
+    "intro": "Holiday week, and the most useful shipping is plumbing: model routing, a cheap long-context model, and tools that let agents check their own work. Start with Auto Routing if you're still hand-picking a model for every request.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Cheaper calls, smarter routing, and fewer blind spots for agents.",
+        "items": [
+          {
+            "title": "Auto Routing is now available on AI Gateway",
+            "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "You can now let AI Gateway pick the model per request. It's in public beta. A decision model rates each request across four difficulty tiers, then routes it within a curated, benchmark-scored lineup that updates as labs ship. The part that matters for your bill: it preserves warm prompt caches, so switching models doesn't quietly cost you cache misses. Every routing decision gets logged, so you can check what it spent and whether quality held. If you've been hardcoding one expensive model for everything, including the easy stuff, this is the alternative."
+          },
+          {
+            "title": "Kimi K3.2 Flash now available on AI Gateway",
+            "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "Moonshot's first Flash model is live on AI Gateway. It keeps a 1M-token context window and is priced 85%+ cheaper per token than Kimi K3.1 Pro. The pitch is strong coding, reasoning, and agentic performance for high-volume or latency-sensitive work: document processing, extraction, classification, and real-time assistants. That makes long-context batch jobs a lot easier to justify. Moonshot still points you to K3.1 Pro for the hardest tasks, so treat Flash as the workhorse and test it on your own evals before swapping it in."
+          },
+          {
+            "title": "Building vgpu, a WebGPU library designed by and for agents",
+            "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
+            "source": "Vercel",
+            "body": "Coding agents can now render shaders and look at the result, even in sandboxes with no GPU. That fixes a nasty failure mode: a shader compiles, runs, and draws the wrong thing with no error. A gradient goes backwards or a reflection lands a few degrees off. vgpu is an open-source TypeScript library for WebGPU with the same rendering API in the browser and beyond it. Vercel built it after a teammate kept having to run agent-written shaders locally, screenshot them, and send back notes."
+          },
+          {
+            "title": "Vercel Drives are now accessible without a Sandbox",
+            "url": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox",
+            "source": "Vercel",
+            "body": "You can now read and write files in Vercel Drives without booting a sandbox. Use the REST API, the JavaScript or Python SDK, or the CLI to seed files before an agent runs, pull down its results, or back up the drive. You can also list directories and check file sizes and types. The JavaScript SDK adds drive.fs, with readFile() and writeFile() methods that will look familiar if you've used node:fs/promises. The Python SDK handles both sync and async file operations."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "The repos worth your time give agents real tools: a browser, a CAD kernel, a video editor, and a migration checker.",
+        "items": [
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "★ 41.8k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine built for agents, pitched as an independent alternative to headless Blender. It's pure Rust, weighs 1.2 MB, and does B-rep modeling, meaning solids defined by their exact faces and edges instead of just triangle meshes. You drive it through a CLI or an MCP server, and its topics list 3MF and glTF. The interesting bet is size and focus: an agent that needs to make a part doesn't have to drag a whole creative suite into its sandbox. Good fit if you're building text-to-CAD or 3D printing workflows."
+          },
+          {
+            "title": "lexmount/moli",
+            "url": "https://github.com/lexmount/moli",
+            "source": "github.com",
+            "stars": "★ 25.7k",
+            "lang": "Rust",
+            "body": "A headless browser made for AI agents, written in Rust. The project claims three things: it's light, fast, and highly compatible with real sites. That last one is the hard part, since lean browsers tend to break on the pages you actually need. This is for anyone running many browser sessions for scraping, testing, or agent tasks, where the memory and startup cost of a full browser adds up fast. The \"best\" label is the authors' own, so benchmark it against your current setup and your ugliest target sites."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "★ 19.1k",
+            "lang": "Rust",
+            "body": "Tell your agent what should change in a video and one call does it with FFmpeg on your machine, then checks the output file. It covers captions, vertical crops, cutting pauses, and loudness. It works with Claude Code, Cursor, and Codex, with no cloud and no API keys. The check step is the good idea here: agents writing raw FFmpeg commands often produce something that runs fine and looks wrong. Handy if you're cutting demos or short clips and don't want to memorize filter graphs."
+          },
+          {
+            "title": "erkamyaman/rust-anything",
+            "url": "https://github.com/erkamyaman/rust-anything",
+            "source": "github.com",
+            "stars": "★ 18.7k",
+            "lang": "Rust",
+            "body": "Rewrites your app in Rust piece by piece, checking against the original at every step. It takes TypeScript, JavaScript, Python, Go, Java, C, and several more, and plugs into Claude Code and Codex. The useful idea is the discipline, not the language swap. Big-bang agent rewrites drift in ways you find weeks later. Porting one slice at a time and comparing behavior against the running original gives the agent a concrete target and gives you a place to stop. Good for people with a slow hot path and no appetite for a full migration."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing cleared the bar today: no source post showed an end-to-end build you could repeat.",
+        "items": []
+      }
+    ],
+    "closing": "See you tomorrow -- go give your agent something it can verify."
+  },
+  {
     "id": "2026-12-28",
     "date": "December 28, 2026",
     "title": "AI Pulse",
