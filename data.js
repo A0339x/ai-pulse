@@ -3,6 +3,89 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-30",
+    "date": "December 30, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Vercel routes your prompts, Moonshot goes small, and agents pick up CAD and video tools",
+    "intro": "Cost control is the thread in today's shipping: a router that picks the model for you and a much cheaper Kimi. On GitHub, the interesting repos give agents something concrete to check their work against, so look there first.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Cheaper inference and better plumbing for agents, mostly from Vercel.",
+        "items": [
+          {
+            "title": "Auto Routing is now available on AI Gateway",
+            "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "AI Gateway can now pick the model for each request. Auto Routing is in public beta: a decision model called vercel/decision rates every request across four difficulty tiers, starting at Light, then routes it through a curated, benchmark-scored lineup that updates as labs ship. The part that matters is that it preserves warm prompt caches, so switching models doesn't quietly eat your savings in cache misses. Every routing decision gets logged, so you can track spend and quality and see where it sent things. Use it if you're tired of hand-tuning which calls deserve the expensive model."
+          },
+          {
+            "title": "Kimi K3.2 Flash now available on AI Gateway",
+            "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "Moonshot has its first Flash model, and it's on AI Gateway. Kimi K3.2 Flash is a smaller member of the K3 family with a 1M-token context window, priced 85%+ below K3.1 Pro per token. It's built for high-volume and latency-sensitive work: document processing, extraction, classification and real-time assistants. Moonshot says it performs well on coding and agentic tasks too, but still points you to K3.1 Pro for the hardest ones. If you have a pipeline where Pro is overkill, this is a new option to benchmark against whatever cheap model you run now."
+          },
+          {
+            "title": "Building vgpu, a WebGPU library designed by and for agents",
+            "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
+            "source": "Vercel",
+            "body": "Coding agents can now render shaders and look at the result themselves, even in sandboxes without a GPU. That's the point of vgpu, an open-source TypeScript library for WebGPU from Vercel. The problem it solves: a shader can compile and run fine while drawing the gradient backwards or putting a reflection a few degrees off, with no error to catch. Vercel's team was screenshotting outputs by hand and sending notes back to their agents. vgpu closes that loop, with the same rendering API in the browser and elsewhere. Worth a read if your agents produce anything visual."
+          },
+          {
+            "title": "Vercel Drives are now accessible without a Sandbox",
+            "url": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox",
+            "source": "Vercel",
+            "body": "You can now read and write files in Vercel Drives without booting a sandbox. It works through the REST API, the JavaScript and Python SDKs, or the CLI. So you can seed a drive with inputs before an agent runs, pull results down afterward, or back the whole thing up, all without paying the startup step just to move files. The JavaScript SDK adds drive.fs with familiar methods like readFile() and writeFile(), close to node:fs/promises. The Python SDK supports both sync and async file operations. A small change that removes an annoying step in agent pipelines."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agents are getting real tools: CAD, video editing, safer rewrites and pooled quotas.",
+        "items": [
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "★ 42.4k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine built for agents, in 1.2 MB of pure Rust. Sculta pitches itself as an independent alternative to running Blender headless. It does B-rep modeling, meaning solids defined by their exact faces and edges instead of just triangle meshes, and exposes it through a CLI and an MCP server. Its topics include 3MF and glTF, so it's aimed at both printable parts and 3D assets. The interesting bet is size: a tiny dependency you can drop into a sandbox and let an agent drive. For anyone building text-to-part or text-to-asset workflows."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "★ 19.3k",
+            "lang": "Rust",
+            "body": "Tell your agent what should change in a video, and one call does it with FFmpeg on your own machine, then checks the output file. That last step is the good part, since agents are happy to declare victory on a broken render. It covers captions, vertical crops, cutting pauses and loudness fixes. It works with Claude Code, Cursor and Codex, with no cloud service and no API keys for the processing. For anyone who edits clips regularly and is sick of rebuilding the same FFmpeg flags from memory."
+          },
+          {
+            "title": "erkamyaman/rust-anything",
+            "url": "https://github.com/erkamyaman/rust-anything",
+            "source": "github.com",
+            "stars": "★ 18.9k",
+            "lang": "Rust",
+            "body": "Port your app to Rust one piece at a time, with each step checked against the original. That check is what separates this from asking an agent to rewrite everything and hoping. It takes code from TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift, and ships as a CLI plus agent skills for Claude Code and Codex. The pattern is worth stealing even if you never touch Rust: small migrations, with the old code as the test oracle. For teams with a slow hot path and no appetite for a big-bang rewrite."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "★ 53.7k",
+            "lang": "Go",
+            "body": "Pool every AI plan you pay for and use them from whichever agent you like. Magpie takes Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and others and makes them available in Claude Code, Codex, Claude Desktop and more. When one plan hits its limit, the next one takes over, so a long session doesn't die mid-task. It's for people juggling several subscriptions and losing time to quota walls. One catch: using a consumer plan outside its official client can break that provider's terms, so check yours before you risk an account."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "No post in today's batch documented a build well enough to reproduce, so we're skipping it.",
+        "items": []
+      }
+    ],
+    "closing": "That's the scan -- see you tomorrow."
+  },
+  {
     "id": "2026-12-29",
     "date": "December 29, 2026",
     "title": "AI Pulse",
