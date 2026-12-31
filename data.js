@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2026-12-31",
+    "date": "December 31, 2026",
+    "title": "AI Pulse",
+    "subtitle": "Agents get phone numbers, gateways pick your model, and repos hand agents real tools",
+    "intro": "The year ends on plumbing you can use. AutoGPT's agents can now text and call, and Vercel's gateway can choose a model per request. On GitHub, watch the tools that give agents a narrow job and a way to do it locally.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Phone calls for agents, automatic model routing, and a cheap Kimi on an audited zero-retention tier.",
+        "items": [
+          {
+            "title": "AutoGPT Platform v0.12.31",
+            "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.31",
+            "source": "AutoGPT",
+            "body": "Your agents can now have a phone number. Connect Dial, and Otto and your experts can send texts and WhatsApp messages and make AI voice calls, billed to your Dial credit. This release also connects Otto and your workflows to business tools including Outlook mail and calendar, Xero, Square, Jobber, ShipStation and CallRail, and says 51 more services connect right in a chat. New SAM.gov blocks search federal opportunities, so a workflow can go looking for government contracts to bid on. It's a beta release, and the big shift is reach: agents built here can now contact people outside the browser."
+          },
+          {
+            "title": "Auto Routing is now available on AI Gateway",
+            "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "You can now let AI Gateway pick the model for each request. Auto Routing is in public beta. A decision model, vercel/decision, rates every request across four difficulty tiers, from Light up through Standard, Advanced and a frontier tier, then routes across a curated, benchmark-scored lineup that updates as labs ship. It preserves warm prompt caches so switching doesn't cost you cache misses, and it logs every routing decision so you can track spend and quality. The pitch is less hand-tuning of model choice in your app. Check the logs before you trust it with work where quality matters."
+          },
+          {
+            "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+            "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+            "source": "Vercel",
+            "body": "Kimi K3.2 Flash now runs on AI Gateway's Audited ZDR tier. Teams with it enabled can call moonshotai/kimi-k3.2-flash in Standard or Strict mode, and requests only route and fail over to audited providers, never to non-ZDR endpoints. It's Moonshot's first Flash model, added to the gateway last week with a 1M-token context window. Price is $0.30 per 1M input tokens, $1.20 output and $0.006 cached input, with no markup. Vercel says that's 85%+ cheaper per token than K3.1 Pro. Moonshot still recommends Pro for the hardest tasks."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "The interesting repos give agents sharper tools and make their work checkable.",
+        "items": [
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "★ 43.0k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine built for agents instead of humans clicking around. Sculta is pure Rust, weighs 1.2 MB by its own count, and pitches itself as an independent alternative to headless Blender. It does B-rep modeling, meaning solids defined by their faces and edges like real CAD, and exposes it through a CLI and an MCP server. Its topics list 3MF and glTF. If you want an agent to generate parts or assets without dragging a full Blender install into your container, this is the one to look at."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "★ 19.7k",
+            "lang": "Rust",
+            "body": "Tell your agent what should change in a video, and one call makes the edit with FFmpeg on your machine, then checks the output file. That last step is the good part: the agent gets a check instead of assuming a long filter chain worked. It covers captions, vertical reframes, cutting pauses and loudness. It works with Claude Code, Cursor and Codex, with no cloud and no API keys for the editing itself. Built for anyone who keeps re-deriving FFmpeg flags to clean up clips."
+          },
+          {
+            "title": "erkamyaman/rust-anything",
+            "url": "https://github.com/erkamyaman/rust-anything",
+            "source": "github.com",
+            "stars": "★ 19.0k",
+            "lang": "Rust",
+            "body": "A Claude Code plugin and skill for rewriting your app in Rust one piece at a time, with each step checked against the original. That beats the big-bang port, where you find out at the end that behavior drifted. It takes TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift, and also works in Codex and Cursor. It's for people with a slow or fragile hot spot who want to migrate it without freezing the rest of the codebase. The workflow is worth studying even if Rust isn't your target."
+          },
+          {
+            "title": "yetone/magpie",
+            "url": "https://github.com/yetone/magpie",
+            "source": "github.com",
+            "stars": "★ 54.0k",
+            "lang": "Go",
+            "body": "Magpie pools the AI plans you already pay for, including Claude, ChatGPT, Copilot, GLM Coding Plan and Kimi Code, and lets you use them inside whatever agent you like, such as Claude Code, Codex or Claude Desktop. When one plan runs out, the next takes over, so a long session doesn't stall on a rate limit. It's for people juggling several subscriptions and several agents. One catch: some providers restrict using subscription logins outside their own apps, so read your plan terms or risk losing the account."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "No pick today: the posts arrived without body text and page fetching was blocked, so none could be checked for a full workflow.",
+        "items": []
+      }
+    ],
+    "closing": "See you next year, which is tomorrow."
+  },
+  {
     "id": "2026-12-30",
     "date": "December 30, 2026",
     "title": "AI Pulse",
