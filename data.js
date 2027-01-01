@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2027-01-01",
+    "date": "January 1, 2027",
+    "title": "AI Pulse",
+    "subtitle": "Gateways pick your model, agents get better hands, and no build write-up makes the cut",
+    "intro": "A quiet holiday open, with the useful shipping in routing and agent plumbing. Look hardest at Vercel's Auto Routing if you're still hand-picking a model per request. On GitHub, the good stuff gives agents tools that check their own work.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "Smarter routing, a stricter privacy tier option and a free on-ramp for agents.",
+        "items": [
+          {
+            "title": "Auto Routing is now available on AI Gateway",
+            "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "You can now let AI Gateway choose the model per request, in public beta. A decision model called vercel/decision rates each request across four difficulty tiers, then routes it within a curated, benchmark-scored lineup that updates as labs ship. The part that matters for your bill: it preserves warm prompt caches, so switching models shouldn't keep costing you cache misses. Every routing decision gets logged, so you can check what it picked, what you spent and whether quality held. If you've been maintaining your own cheap-versus-smart router, this is a managed version to test it against."
+          },
+          {
+            "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+            "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+            "source": "Vercel",
+            "body": "Moonshot's Kimi K3.2 Flash now runs on AI Gateway's Audited ZDR (zero data retention) tier. Teams with it enabled can call moonshotai/kimi-k3.2-flash in both Standard and Strict modes. Requests route and fail over only among audited providers, with no fallback to non-ZDR endpoints. Pricing is $0.30 per million input tokens, $1.20 per million output and $0.006 per million cached input, with no markup or platform fee on inference. That cached rate is 2% of the fresh input price, which makes long, repetitive agent contexts very cheap to rerun."
+          },
+          {
+            "title": "openclaw 2026.12.27",
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.27",
+            "source": "OpenClaw",
+            "body": "You can now try OpenClaw without an AI subscription. Pick \"No, start free\" in terminal or web setup, sign in with OpenRouter and use a free model. If you retry in the terminal, it can reuse your saved account. The other fix worth having if you run it long-term: the Gateway now stays responsive through repeated config reloads, and it keeps running when a client disconnects while creating a session. Good release for handing to a friend who's curious but not paying for a model yet."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent tooling for 3D, video, security and rewrites.",
+        "items": [
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "43.6k",
+            "lang": "Rust",
+            "body": "A 3D modeling engine built for agents, pitched as an independent alternative to driving headless Blender. It's pure Rust, weighs 1.2 MB and does B-rep modeling, which means exact surfaces and edges instead of just triangle meshes. You get both a CLI and an MCP server, so an agent can build geometry through direct tool calls. Topics list glTF and 3MF, which points at web assets and 3D printing. Worth a look if your agent needs to make parts and installing Blender in a container is more than you want to deal with."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "20.0k",
+            "lang": "Rust",
+            "body": "Video editing as an agent skill. You say what should change, one call makes the edit with FFmpeg on your machine, then checks the output file. That last step is the good idea, since a command can exit cleanly and still hand you a broken video. It covers captions, vertical reframes, cutting pauses and loudness. It works with Claude Code, Cursor and Codex, with no cloud service or API keys for the tool itself. For anyone who ships clips and is tired of debugging filter graphs by hand."
+          },
+          {
+            "title": "BaaRai/ARTEX",
+            "url": "https://github.com/BaaRai/ARTEX",
+            "source": "github.com",
+            "stars": "61.7k",
+            "lang": "Go",
+            "body": "A self-hosted autonomous penetration testing platform that makes its agents show their work. Findings come with replayable proof bundles, checks run through deterministic Go verifiers and execution happens in isolated sandboxes. The split is the interesting part: agents explore, but plain code decides whether a bug is real. That goes straight at the worst habit of AI security tools, which is confident reports of vulnerabilities that don't exist. The pattern is worth stealing for any agent whose claims you can verify mechanically. Point it only at systems you're authorized to test."
+          },
+          {
+            "title": "erkamyaman/rust-anything",
+            "url": "https://github.com/erkamyaman/rust-anything",
+            "source": "github.com",
+            "stars": "19.1k",
+            "lang": "Rust",
+            "body": "A Claude Code plugin and skill for rewriting your app in Rust piece by piece, checking each step against the original. That beats the usual one-shot port, where you find out what broke at the very end. It handles TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift, and also works in Codex and Cursor. Best fit is a codebase with a slow or fragile part you'd like to swap out without betting the whole project on it."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing in today's batch documents an AI build you could follow end to end.",
+        "items": []
+      }
+    ],
+    "closing": "Happy new year -- go build something."
+  },
+  {
     "id": "2026-12-31",
     "date": "December 31, 2026",
     "title": "AI Pulse",
