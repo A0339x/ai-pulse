@@ -3,6 +3,83 @@
 // Manual additions: follow the same object structure and add to the top.
 const DIGESTS = [
   {
+    "id": "2027-01-02",
+    "date": "January 2, 2027",
+    "title": "AI Pulse",
+    "subtitle": "A 2.66T open-weight base model, smarter routing, and DeepSeek's plugin harness tops the repo list",
+    "intro": "The new year opens with a big open-weight base model on AI Gateway, half off through January 8. On GitHub, the pattern is tooling that lets agents do real work: a plugin-based harness, 3D modeling, video editing and browsing.",
+    "sections": [
+      {
+        "label": "SHIPPING",
+        "blurb": "A new model, a new router and a stricter privacy option, all on AI Gateway.",
+        "items": [
+          {
+            "title": "River-1-Base now available on AI Gateway",
+            "url": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "You can now call River-1-Base, an open-weight base model from River AI, on AI Gateway at 50% off through January 8. It's a sparse mixture of experts with 2.66T total parameters, 52.8B active per token, and a native 1M-token context window. About 235B of those parameters sit in Engram lookup tables, which improve recall with little added compute. River focused training on code, math, science and long documents, and says it beats models trained with 2x to 10x more compute. Note that it's a pretrained base model, so don't expect chat-tuned behavior."
+          },
+          {
+            "title": "Auto Routing is now available on AI Gateway",
+            "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "source": "Vercel",
+            "body": "AI Gateway can now pick the model for you, in public beta. A decision model, vercel/decision, rates each request across four difficulty tiers, then routes it within a benchmark-scored lineup that updates as labs ship. It preserves warm prompt caches, so switching models doesn't quietly cost you cache misses. Every routing decision gets logged, which lets you check spend and quality instead of trusting the router blind. Useful if your traffic mixes easy and hard requests and you're tired of hand-maintaining model choices."
+          },
+          {
+            "title": "Kimi K3.2 Flash now available on Audited ZDR in AI Gateway",
+            "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+            "source": "Vercel",
+            "body": "Kimi K3.2 Flash now runs on AI Gateway's Audited ZDR (zero data retention) tier. Teams with it enabled can call moonshotai/kimi-k3.2-flash in Standard or Strict mode. Requests route and fail over only among audited providers, with no fallback to non-ZDR endpoints. Pricing is $0.30 per 1M input tokens, $1.20 per 1M output and $0.006 per 1M cached input, with no markup or platform fee on inference. That cached rate makes long, repetitive agent contexts cheap, now with a tighter data guarantee."
+          }
+        ]
+      },
+      {
+        "label": "CLIMBING",
+        "blurb": "Agent tooling leads: harnesses, 3D, video and browsers.",
+        "items": [
+          {
+            "title": "deepseek-ai/deepseek-harness",
+            "url": "https://github.com/deepseek-ai/deepseek-harness",
+            "source": "github.com",
+            "stars": "★ 304k",
+            "lang": "TypeScript",
+            "body": "DeepSeek's agent harness is built on one idea: everything is a plugin. Instead of a fixed agent loop with extensions bolted on, the pitch is that you compose the harness itself from parts. It's tagged with cordis and has its own dsh-plugin topic. An ecosystem is already forming around it, with desktop and mobile front ends like dsh-desktop and dsh-Go also climbing today. Worth reading if you're building your own agent setup or want to swap out pieces your current harness keeps locked down."
+          },
+          {
+            "title": "wrong-nebula/sculta",
+            "url": "https://github.com/wrong-nebula/sculta",
+            "source": "github.com",
+            "stars": "★ 44.2k",
+            "lang": "Rust",
+            "body": "Agents get a 3D modeling engine that fits in 1.2 MB. Sculta is pure Rust and positions itself as an independent alternative to headless Blender, with B-rep modeling (solids defined by their surfaces and edges, CAD style) exposed through a CLI and an MCP server. Its topics include 3MF and glTF, so it points at both printing and web 3D. For builders who want an agent to generate parts or assets without dragging a full desktop 3D suite into the loop."
+          },
+          {
+            "title": "kajisho5/ffmpeg-skill",
+            "url": "https://github.com/kajisho5/ffmpeg-skill",
+            "source": "github.com",
+            "stars": "★ 20.3k",
+            "lang": "Rust",
+            "body": "Tell your agent what should change in a video, and one call makes the edit with FFmpeg on your machine, then checks the output file. That verify step is the good part: agents are happy to report success on a broken render. It covers captions, vertical reframing, cutting pauses and loudness, and works with Claude Code, Cursor and Codex. No cloud and no API keys for the tool itself. A practical pick if you cut short-form video and keep rewriting the same FFmpeg flags."
+          },
+          {
+            "title": "lexmount/moli",
+            "url": "https://github.com/lexmount/moli",
+            "source": "github.com",
+            "stars": "★ 25.8k",
+            "lang": "Rust",
+            "body": "A headless browser built in Rust for AI agents rather than for test suites. The goal is to be light and fast while keeping high compatibility with real sites, which is where lean browsers usually fall down. The project calls itself the best in the category, so benchmark it on your own target pages before swapping it in. For anyone running lots of agent browsing sessions where memory and startup time add up."
+          }
+        ]
+      },
+      {
+        "label": "BUILT WITH AI",
+        "blurb": "Nothing today: no post came with enough detail to confirm a workflow you could repeat this weekend.",
+        "items": []
+      }
+    ],
+    "closing": "Happy building, and see you tomorrow."
+  },
+  {
     "id": "2027-01-01",
     "date": "January 1, 2027",
     "title": "AI Pulse",
